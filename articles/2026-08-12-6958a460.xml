@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Personal RAG Without the Drag (It’s Actually Agentic Search)</title>
+      <link>https://xebia.com/blog/personal-rag-without-the-drag/</link>
+      <guid>https://xebia.com/blog/personal-rag-without-the-drag/</guid>
+      <pubDate>Wed, 12 Aug 2026 22:00:00 +0000</pubDate>
+      <dc:creator>Andy Ho</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>Personal RAG Without the Drag (It&#8217;s Actually Agentic Search)</h1>
+  <p></p>
+</div>
+
+<article>
+  <p>Most conversations about RAG start in a place that makes sense for companies and very little sense for personal notes. They typically begin with chunking strategies, embedding models, vector databases, rerankers, freshness guarantees, permission boundaries, eval tooling, dashboards, orchestration, and with someone always bringing up GraphRAG.</p>
+
+
+
+
+<p>Those are real, genuine concerns when you&#8217;re building retrieval over large, messy, multi-user corpuses. </p>
+
+
+
+
+<p>My problems are smaller than that &#8211; I have an Obsidian vault with raw captures, cleaned-up notes, controlled tags, and topic wikis. I want Claude, Codex, or another assistant to use that context without me having to paste 5+ into the prompt every time. </p>
+
+
+
+
+<p>In all fairness, my title was a bit of a click-bait, what I am actually building has a more precise name than RAG. Anthropic calls the broader discipline <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" rel="nofollow noopener" target="_blank">context engineering</a>, and the specific strategy here is what their engineering team calls just-in-time context loading: an agent keeps lightweight references, in this case file paths, and loads the real content at runtime instead of pre-processing everything up front. RAG is one way to implement that. Pointing an agent at a well-organized folder is another, and for my single Obsidian vault &#8211; it works amazingly.</p>
+
+
+
+
+<h2 class="wp-block-heading">The Vault Is the Architecture</h2>
+
+
+
+
+<p>The useful part of my vault is organized around four folders (Figure 1):</p>
+
+
+
+
+<p><img decoding="async" alt="Obsidian file explorer showing the vault&#039;s 00-Raw, 10-Notes, 20-Tags, and 30-Wikis folders, alongside 90-System." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-vault-folders.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 1. The vault&#8217;s four working folders, in Obsidian.</em></p>
+
+
+
+
+<p>There is also <code>90-System/templates/</code>, which defines the shapes of the notes, but the working knowledge lives in those first four folders. <code>00-Raw</code> is the intake layer, <code>10-Notes</code> is the normalized note layer, <code>20-Tags</code> is the controlled vocabulary, and <code>30-Wikis</code> is the synthesis layer with each folder doing a clear job.</p>
+
+
+
+
+<p>If this is starting to sound like Databricks&#8217; medallion architecture, bronze, silver, gold, that&#8217;s not an accident. <code>00-Raw</code> is bronze, <code>10-Notes</code> is silver, <code>30-Wikis</code> is gold &#8211; and <code>20-Tags</code> sits off to the side as a reference layer rather than a quality tier. </p>
+
+
+
+
+<p>I call it the &#8216;Obsi-dallion&#8217; architecture, clearly a work-in-progress name. This gives our vault a simple information pipeline, shown in Figure 2:</p>
+
+
+
+
+<p><img decoding="async" alt="Obsidian vault pipeline from raw captures to enriched notes, controlled tags, topic wikis, and assistant context." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-vault-pipeline.svg" title="personal"></p>
+
+
+
+
+<p><em>Figure 2. Raw captures to enriched notes, controlled tags, topic wikis, and assistant context.</em></p>
+
+
+
+
+<h2 class="wp-block-heading"><code>00-Raw</code> Is Not the Knowledge Base</h2>
+
+
+
+
+<p>With our first raw folder, we similarly keep it deliberately boring. This is where captures can land before they are trusted &#8211; think: voice notes, meeting transcripts, pasted thoughts, inbox notes, or temporary fragments. That separation matters because a raw transcript is not the same thing as a note.</p>
+
+
+
+
+<p>In this layer, a transcript may be useful source material, but it has not been cleaned, titled, tagged, linked, or summarized. It should not have the same retrieval weight as an enriched note or a wiki page. If my assistant searches the vault, <code>00-Raw</code> is treated as low-trust source material: useful when something needs to be checked, but not the first place to look for an answer. </p>
+
+
+
+
+<p><strong>This leads me to my first point structural rule, being:</strong> raw materials are allowed to be messy, but they are not allowed to masquerade as finished knowledge. Keeping that separation clear makes the retrieval problem easier later because our agent can distinguish source material from curated context.</p>
+
+
+
+
+<h2 class="wp-block-heading"><code>10-Notes</code> Is Where Capture Becomes Data</h2>
+
+
+
+
+<p>In the next layer, I have my agent run a skill that turns each raw capture into a note. This is called structured extraction, sometimes called information extraction (and it predates LLMs by a long way; they just made it cheap enough to run on personal notes instead of only on enterprise document pipelines) &#8211; reading whatever landed in <code>00-Raw</code> and rewrites it into a fixed shape, frontmatter first, then the body sections below. A file in <code>10-Notes</code> isn&#8217;t just a blob of Markdown &#8211; think: a normalized record with frontmatter, headings, and links.</p>
+
+
+
+
+<p>The discipline is the same one behind any data catalog, schema on write: a frontmatter block is the schema, and <code>type</code>, <code>date</code>, <code>source</code>, <code>project</code>, <code>tags</code>, and <code>status</code> are its columns. A personal vault skips the enterprise version &#8211; no real catalog, no metadata store, no data steward &#8211; but not the underlying idea: unstructured text doesn&#8217;t become an answerable dataset on its own, something has to apply the metadata. A meeting note, for example, looks like this (Figure 3):</p>
+
+
+
+
+<p><img decoding="async" alt="Obsidian Properties panel showing a real meeting note&#039;s structured frontmatter: type, date, title, attendees, source, project, tags, status, and enriched_at." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-note-properties.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 3. A meeting note&#8217;s structured frontmatter.</em></p>
+
+
+
+
+<p>The body is just as important as the metadata, shown in Figure 4:</p>
+
+
+
+
+<p><img decoding="async" alt="A rendered meeting note in Obsidian showing the Summary, Key points, Decisions, Action items, and Transcript sections filled in with example content." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-note-body.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 4. The same note&#8217;s body: Summary, Key points, Decisions, Action items, and Transcript.</em></p>
+
+
+
+
+<p>This is plain formatting, but each part is doing a job. The frontmatter makes the note filterable by <code>type</code>, <code>date</code>, <code>source</code>, <code>project</code>, <code>tags</code>, or <code>status</code>, without opening the file. The headings matter just as much: <code>## Summary</code> and <code>## Transcript</code> hold different kinds of information, so a search that treats every heading the same way, or ignores headings entirely, can just as easily hand back a wall of raw transcript when what was actually needed was the two-sentence summary. The <code>Related</code> section does one more thing: it links this note to others by hand, which is what turns the note into a graph node without ever needing a graph database.</p>
+
+
+
+
+<p><strong>This is the second structural rule:</strong> I don&#8217;t make my assistant infer structure that the note can state directly. If I already know the date, project, source, status, tags, decisions, action items, and related notes, that information should be visible in the Markdown. My assistant should use that structure directly, not rediscover it with embeddings.</p>
+
+
+
+
+<h2 class="wp-block-heading"><code>20-Tags</code> Is a Vocabulary, Not a Hashtag Dump</h2>
+
+
+
+
+<p>Each tag is its own Markdown file with a small definition (see Figure 5):</p>
+
+
+
+
+<p><img decoding="async" alt="A rendered tag note in Obsidian for &quot;rag&quot;: type tag, a created date, a one-line definition, and an empty Notes with this tag section that Obsidian fills in automatically." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-tag-note.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 5. A tag file: a one-line definition plus auto-populated backlinks.</em></p>
+
+
+
+
+<p>That one-line definition changes the role of tags: they&#8217;re not labels sprinkled across notes, they&#8217;re a controlled vocabulary, and a tag has to earn its place in the folder. If a new note could be tagged five subtly different ways, that&#8217;s a modeling problem, not a retrieval problem, so tags don&#8217;t get assigned by hand. The same skill that turns a raw capture into a note in <code>10-Notes</code> assigns tags in the same pass, and it&#8217;s deliberately biased toward doing nothing: check every existing tag first, and only mint a new one if the concept isn&#8217;t covered by anything that exists (even loosely), is genuinely central to the note, and would plausibly apply to at least two future notes too. On any close call, it reuses the closest existing tag instead. That reluctance is the entire mechanism that keeps <code>20-Tags</code> a controlled vocabulary.</p>
+
+
+
+
+<p>Tags matter because they&#8217;re the cheapest useful filter in the whole system. A question about training starts from the <code>training</code> tag; a client question starts from the client tag; when a topic has both a tag and a wiki, the tag is the boundary and the wiki is the current synthesis. </p>
+
+
+
+
+<p><strong>The third structural rule is that tags are schema.</strong> They&#8217;re not a vibe.</p>
+
+
+
+
+<h2 class="wp-block-heading"><code>30-Wikis</code> Is the Synthesis Layer</h2>
+
+
+
+
+<p>Our subsequent wiki folder is where the vault stops being a pile of notes. A wiki page is not another capture &#8211; it&#8217;s a living briefing document over a cluster of source notes. This is close to what Andy Matuschak calls an <a href="https://notes.andymatuschak.org/About_these_notes" rel="nofollow noopener" target="_blank">evergreen note</a> — one that keeps getting rewritten as understanding improves, instead of staying frozen at the moment it was captured. It has a stable shape (Figure 6):</p>
+
+
+
+
+<p><img decoding="async" alt="A rendered wiki note in Obsidian for &quot;rag&quot;: type wiki, topic, created and updated dates, a source count, and the Current state section synthesizing the topic." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-wiki-note.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 6. A synthesized wiki page for a topic.</em></p>
+
+
+
+
+<p>This is the layer many personal RAG setups skip. They jump from raw notes to search and then expect the model to synthesize everything at answer time. That can work, but it wastes the work already done in the vault. If I have a wiki page for a topic, that page is already the compression of many notes into something a human can read.</p>
+
+
+
+
+<p>A second skill builds the wikis, running after notes exist to cluster. The threshold is mechanical: four meeting notes on a topic with no wiki yet, and it&#8217;s ready for one. Existing wikis get refreshed the same way when new notes land. Under four notes, a hub page isn&#8217;t synthesis — it&#8217;s one conversation with extra formatting.</p>
+
+
+
+
+<p>For retrieval, wikis should come before source notes: the wiki gives current state, the notes give evidence, and raw transcripts are the fallback for checking what was actually said. So a sensible read order is tag definition → wiki page → <code>## Sources</code> → <code>## Related</code> if needed → raw transcript only to verify.</p>
+
+
+
+
+<p>That&#8217;s much closer to how I&#8217;d brief myself. It also means my assistant isn&#8217;t just retrieving text &#8211; it&#8217;s moving through levels of trust and synthesis.</p>
+
+
+
+
+<p>The lookup order deliberately favors synthesized material over raw material, as Figure 7 shows:</p>
+
+
+
+
+<p><img decoding="async" alt="Assistant lookup order that starts with tag definitions, prefers topic wikis, follows source notes, checks raw material only when needed, and answers with citations." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-assistant-lookup-order.svg" title="personal"></p>
+
+
+
+
+<p><em>Figure 7. The assistant&#8217;s lookup order: tag definitions first, raw transcripts only when needed.</em></p>
+
+
+
+
+<p>This is the part most personal RAG advice skips. Retrieval only comes after the four layers above, and it can only work with whatever&#8217;s already in the vault &#8211; it cannot clean up a bad note, fill in missing context, or check that anything is true. It just finds text and hands it to the model.That&#8217;s the actual risk. A half-finished capture gets answered just as fluently as a well-sourced one &#8211; same tone, same confidence, no visible seams. </p>
+
+
+
+
+<h2 class="wp-block-heading">Retrieval Is a Pointer, Not a Pipeline</h2>
+
+
+
+
+<p>Once the vault has these layers, there&#8217;s no retrieval system left to build. Claude and Codex already read files, grep, and follow links &#8211; that&#8217;s the job. All they need is to be told where to look and in what order:</p>
+
+
+
+
+<pre><code>Vault lives at &lt;path&gt;.
+Check the tag definition first, then the topic wiki, then source notes.
+Only open 00-Raw when the wiki and notes do not have the answer.
+Cite file paths or Obsidian links.
+</code></pre>
+
+
+
+
+<p>That&#8217;s the entire integration &#8211; the same list from paragraph one, minus everything on it. No hosted vector database, no local index, no sync platform, no dashboard, no separate memory product, no dedicated retrieval skill. My assistant&#8217;s own file tools are the retrieval layer, running directly against the Markdown that&#8217;s already the source of truth. Nothing gets built, so nothing falls out of sync.</p>
+
+
+
+
+<p>This mechanism has a name too: agentic search, sometimes agentic retrieval &#8211; an agent using its own tools, grep, glob, read, iteratively, instead of a fixed embedding-lookup pipeline. Not a fringe choice, either. Claude Code shipped with RAG and a local vector database early on, then dropped it once agentic search proved to work better; Boris Cherny, who leads Claude Code, has said it <a href="https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny" rel="nofollow noopener" target="_blank">&#8220;outperformed everything. By a lot.&#8221;</a> He&#8217;s separately said agentic search <a href="https://x.com/bcherny/status/2017824286489383315" rel="nofollow">avoids RAG&#8217;s issues around security, privacy, staleness, and reliability</a> &#8211; which, conveniently, is most of the list from paragraph one. <a href="https://www.amazon.science/publications/keyword-search-is-all-you-need-achieving-rag-level-performance-without-vector-databases-using-agentic-tool-use" rel="nofollow noopener" target="_blank">Amazon Science</a> found agentic keyword search reaching 94.5 percent of RAG&#8217;s faithfulness with no vector store at all. The vault structure in this post exists to make that kind of search cheap: tags, wikis, and headings are what let grep-and-read replace an index in the first place.</p>
+
+
+
+
+<p>This isn&#8217;t hypothetical &#8211; it&#8217;s already how I work day to day. My standing instructions point Claude at the vault path, same pattern as the block above, and it checks there whenever a task could use the context. No pasting required.</p>
+
+
+
+
+<p><strong>That&#8217;s the fourth structural rule:</strong> the vault owns the knowledge, and pointing my assistant at it is the only retrieval layer you need.</p>
+
+
+
+
+<h2 class="wp-block-heading">Why Keyword Search Comes First</h2>
+
+
+
+
+<p>Keyword search sounds outdated, but it fits how this vault is built. Embeddings exist for when you don&#8217;t know the exact words to search for &#8211; they turn text into numbers and pull back results that mean the same thing, even if the wording doesn&#8217;t match. <strong>Useful, but most personal questions don&#8217;t need it</strong>. I already know the note title, project, client, tag, date, or heading I&#8217;m after (<code>Decisions</code>, <code>Action items</code>, <code>Open questions</code>). If the words are already in my head, plain keyword search finds them faster and more reliably than a similarity search would. That&#8217;s also where a lot of practitioner writing lands: <a href="https://towardsdatascience.com/you-probably-dont-need-a-vector-database-for-your-rag-yet/" rel="nofollow noopener" target="_blank">you probably do not need a vector database for your RAG, yet</a>.</p>
+
+
+
+
+<p>So the first instruction to my assistant isn&#8217;t &#8220;find semantically similar chunks.&#8221; It&#8217;s closer to a filtered lookup:</p>
+
+
+
+
+<pre><code>Find notes tagged training.
+Prefer 30-Wikis.
+Then search 10-Notes.
+Return the Current state, Open questions, Decisions, and Sources sections.
+Cite file paths or Obsidian links.
+</code></pre>
+
+
+
+
+<p>A much, much smaller problem to solve. If keyword search ever falls short, embeddings can slot in later as one extra step, not a whole new system: run both searches, combine the results, rank them, and hand the best ones to the model.</p>
+
+
+
+
+<pre><code>keyword results
+  + embedding results
+  -&gt; merge
+  -&gt; rerank
+  -&gt; cite notes
+</code></pre>
+
+
+
+
+<p>Embeddings are an upgrade on top of a search that already works. They&#8217;re not a substitute for having the structure in the first place &#8211; a fuzzy search still needs something well-organized to search over.</p>
+
+
+
+
+<p>There&#8217;s a related instinct worth resisting: just retrieve more, dump the whole vault in, and let the model sort it out. More context does help &#8211; until it doesn&#8217;t. Chroma&#8217;s research on <a href="https://www.trychroma.com/research/context-rot" rel="nofollow noopener" target="_blank">context rot</a> found that even strong models get 30 to 50 percent less accurate well before the context window is actually full, because burying the right answer in a pile of loosely related notes isn&#8217;t the same as handing it over directly. That&#8217;s the real reason the lookup order matters, not just to save tokens: it keeps the wiki&#8217;s answer from getting lost under three raw transcripts nobody needed to read.</p>
+
+
+
+
+<h2 class="wp-block-heading">What This Gives My Assistant</h2>
+
+
+
+
+<p>This setup gives my assistant more than text &#8211; it gives it a trust model. <code>00-Raw</code> means probably-unclean source material. <code>10-Notes</code> means an enriched record with summary, metadata, and links. <code>20-Tags</code> means a controlled concept boundary. <code>30-Wikis</code> means current synthesis over a topic.</p>
+
+
+
+
+<p>That lets it answer differently depending on what it finds: start at the wiki if one exists, flag a <code>status: draft</code> note as such, say plainly when an answer only has individual notes behind it, treat <code>00-Raw</code> material as unprocessed, and show disagreement between notes instead of smoothing it over.</p>
+
+
+
+
+<p>That&#8217;s the real payoff. My assistant isn&#8217;t retrieving more context &#8211; it&#8217;s retrieving context with shape.</p>
+
+
+
+
+<h2 class="wp-block-heading">Where This Breaks</h2>
+
+
+
+
+<p>This system still has some sharp edges.</p>
+
+
+
+
+<p>The first is enrichment backlog: capture is easy, so raw material piles up faster than I can turn it into notes. That&#8217;s fine in <code>00-Raw</code> &#8211; it&#8217;s supposed to be messy &#8211; but it becomes a problem the moment an unprocessed capture gets treated like a finished note.</p>
+
+
+
+
+<p>The second is tag drift. A controlled vocabulary only stays controlled if I keep minting new tags reluctantly and don&#8217;t let old ones quietly change meaning.</p>
+
+
+
+
+<p>The third is stale wikis. A wiki is only useful because it&#8217;s synthesized, but that also means it can fall behind the notes it&#8217;s meant to summarize. The <code>updated</code> date and <code>## Sources</code> section are how I notice when that&#8217;s happened &#8211; basically a freshness guarantee, minus the dashboard.</p>
+
+
+
+
+<p>The fourth is duplicate capture. A <code>duplicates/</code> folder is better than pretending duplicates don&#8217;t exist, but retrieval still needs to know that two near-identical transcripts aren&#8217;t two pieces of independent evidence.</p>
+
+
+
+
+<p>The fifth is graph hygiene: a note in <code>10-Notes</code> or <code>30-Wikis</code> with no links to anything else is a red flag. Raw captures are allowed to sit on their own; enriched notes shouldn&#8217;t.</p>
+
+
+
+
+<p>Just doing a quick shout that Obsidian does also have a Graph view with the node-and-edge map behind the graph icon, but I&#8217;ve found that it&#8217;s mostly decoration (Figure 8).</p>
+
+
+
+
+<p><img decoding="async" alt="Obsidian&#039;s Graph view showing a large tangle of loosely connected notes, with a &quot;genai Wiki&quot; hub radiating dozens of green links, mostly unreadable at a glance." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/08/personal-rag-without-the-drag-graph-view.png" title="personal"></p>
+
+
+
+
+<p><em>Figure 8. Obsidian&#8217;s Graph view. Looks nice, doesn&#8217;t do much.</em></p>
+
+
+
+
+<p>It looks good in a screenshot, which is roughly all it&#8217;s good for. I don&#8217;t navigate by it, and it plays no role in how my assistant answers anything. The graph that actually works is the one enforced by <code>## Related</code> links and the lookup order, not the one rendered on screen. Which is also my answer to GraphRAG from the intro: the useful part of a knowledge graph, at this scale, is link discipline, not a graph database to stand up and query.</p>
+
+
+
+
+<p><strong>That&#8217;s personal RAG without the drag.</strong> Not less serious. Just right-sized.</p>
+
+
+
+
+<h2 class="wp-block-heading">The Point</h2>
+
+
+
+
+<p>Most people jump straight to retrieval because RAG sounds like the AI-native answer, but retrieval is only as good as what&#8217;s underneath it. In my setup that&#8217;s: capture into <code>00-Raw</code>, promote into <code>10-Notes</code> with frontmatter and <code>Related</code> links, keep <code>20-Tags</code> controlled, build <code>30-Wikis</code> summaries, and only then let assistants search across all four. Embeddings show up later, once keyword search, tags, and links actually hit a wall.</p>
+
+
+
+
+<p>The goal was never a miniature enterprise search platform for one person. It&#8217;s making my own notes more useful. If I ask a question and get back the right tag definition, the wiki page, two source notes, and a short answer grounded in those files &#8211; that&#8217;s enough.</p>
+
+
+
+
+<p>Enough is underrated. The source of truth stays in Markdown, the folders say what kind of knowledge each file holds, the links keep working, and my assistant gets better context for <strong>free</strong>. I get the benefits of retrieval without turning a personal knowledge system into infrastructure I now have to maintain.</p>
+
+
+
+
+<p>Small, local, inspectable, boring. That&#8217;s the RAG I wanted.</p>
+
+
+
+
+<p>I&#8217;m building this pipeline out as an actual Obsidian plugin, <a href="https://community.obsidian.md/plugins/nous" rel="nofollow noopener" target="_blank">Nous</a> &#8211; inbox, notes, tags, wiki threshold, and all. It&#8217;s early and rough in places, but if you want to see it as code instead of a blog post, that&#8217;s where it&#8217;s happening.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
