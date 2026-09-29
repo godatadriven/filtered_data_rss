@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Guardrails for AI-written dbt projects with dbt-bouncer</title>
+      <link>https://xebia.com/blog/guardrails-for-ai-written-dbt-projects/</link>
+      <guid>https://xebia.com/?p=161764</guid>
+      <pubDate>Mon, 28 Sep 2026 07:00:00 +0000</pubDate>
+      <dc:creator>Pádraic Slattery</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>Guardrails for AI-written dbt projects with dbt-bouncer</h1>
+  <p></p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph"><a href="https://www.getdbt.com" rel="nofollow noopener" target="_blank">dbt</a> 2.0 was released last week. Most of the attention went to the engine: after many months of development, dbt 2.0 ships Fusion as generally available (GA) and the coverage has been about how much faster it parses and compiles.</p>
+
+
+<p class="wp-block-paragraph">Over the same period, a growing share of the dbt models arriving in pull requests all over the world have not been written by hand. They are drafted by a coding agent and then adjusted. At Xebia we now see this across a range of client projects, and the pattern is consistent: the cost of producing a dbt model has reduced, while the cost of reviewing one has not moved, and may even have gone up. Authoring used to be the bottleneck; now it is trust.</p>
+
+
+<h2 class="wp-block-heading">What agents actually get wrong</h2>
+
+
+<p class="wp-block-paragraph">Agents rarely get the SQL wrong. Give an agent a source table and a description of what you want, and you will get back a query that runs (eventually) and returns rows.</p>
+
+
+<p class="wp-block-paragraph">What it cannot give you is your team&#8217;s conventions, because those conventions were never written anywhere it can reach. They came out of a discussion eighteen months ago and they live in the heads of the three people who were in the room, one of whom no longer works for the company:</p>
+
+
+<ul class="wp-block-list">
+
+<li>Staging models are named <code>stg_[source]__[entity]s</code>.</li>
+
+
+<li>Boolean columns start with <code>is_</code>, except for the two in the finance mart that predate the rule and would break a Power BI dashboard if updated.</li>
+
+
+<li>Timestamps carry their timezone in the name, so <code>updated_at_utc</code> and never <code>updated_at</code>.</li>
+
+
+<li>Anything in <code>marts</code> must have an owner in its <code>meta</code> block, because that is who gets messaged when a pipeline fails.</li>
+
+</ul>
+
+
+<p class="wp-block-paragraph">An agent faced with a gap like this does not stop and ask. It picks something plausible and moves on. Once, that is a nitpick in review. Across forty pull requests it is drift, and drift is expensive to unwind later.</p>
+
+
+<p class="wp-block-paragraph">There is a second-order problem that is more worrying. Back when colleagues hand-wrote models, the reviewer read the model properly. When an agent wrote it and the diff looks tidy, the reviewer skims the PR, sometimes only looking at the AI review comment and never at the actual code. The code that gets the least human attention is now the code that had the least human involvement in the first place.</p>
+
+
+<p class="wp-block-paragraph">The fix is to write the conventions down in a form that the agent can access.</p>
+
+
+<h2 class="wp-block-heading">Why not just put conventions in <code>CLAUDE.md</code>?</h2>
+
+
+<p class="wp-block-paragraph">I am a fan of <code>CLAUDE.md</code>; I even wrote a <a href="https://xebia.com/blog/structuring-your-dbt-project-for-ai-powered-development/">blog</a> about structuring a dbt project around it. Write your conventions there and an agent will follow them most of the time.</p>
+
+
+<p class="wp-block-paragraph">Most of the time is the problem. A <code>CLAUDE.md</code> is an instruction to a model, and the model weighs it against everything else in its context. As the file grows, and as the context fills with the actual task, individual instructions get less attention. Nothing tells you when one is skipped or over-ruled.</p>
+
+
+<p class="wp-block-paragraph">A <code>dbt-bouncer</code> check is an assertion. It runs after the code exists, it returns the same verdict every time, and when it fails the build goes red. It also covers code the agent did not write: a colleague in a hurry, a different agent, a contributor whose editor never loaded your <code>CLAUDE.md</code> at all.</p>
+
+
+<p class="wp-block-paragraph">So as a rule of thumb, put the conventions in <code>CLAUDE.md</code> so the agent gets them right most of the time. Put them in <code>dbt-bouncer</code> so nothing that breaks them gets merged.</p>
+
+
+<h2 class="wp-block-heading">Step one: make the conventions executable</h2>
+
+
+<p class="wp-block-paragraph">This is the problem <a href="https://github.com/godatadriven/dbt-bouncer" rel="nofollow noopener" target="_blank"><code>dbt-bouncer</code></a> was built for, and I wrote about the original version <a href="https://xebia.com/blog/maintaining-conventions-in-dbt-projects-with-dbt-bouncer/">here</a>. It runs checks against dbt&#8217;s artifacts, so it needs no database connection and works with any adapter. There are 127 (and counting) checks covering models, sources, macros, exposures, seeds, snapshots, tests and run results.</p>
+
+
+<p class="wp-block-paragraph">In v4 (released this week!) you no longer need a config file to find out whether any of this is useful to you. Three presets ship with the package:</p>
+
+
+<pre><code>pip install dbt-bouncer
+dbt-bouncer run --preset standard
+</code></pre>
+
+
+<p class="wp-block-paragraph">Running that against our test project gives:</p>
+
+
+<pre><code>Running dbt-bouncer (4.0.0)...
+Using the `standard` preset configuration.
+Validating conf...
+Assembled 91 checks, running...
+Running checks... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100%
+`dbt-bouncer` failed. Please see below for more details.
+Failed checks
+╭──────────────────────────────────────────────────────┬──────────╮
+│ Check name                                           │ Severity │
+├──────────────────────────────────────────────────────┼──────────┤
+│ check_source_not_orphaned:12:sources_that_dont_real… │ ERROR    │
+╰──────────────────────────────────────────────────────┴──────────╯
+Done. SUCCESS=90 WARN=0 ERROR=1
+</code></pre>
+
+
+<p class="wp-block-paragraph"><code>minimal</code> is a starting point for a project with no conventions at all, <code>standard</code> is what we would put on most projects, and <code>strict</code> is the full set. When you outgrow a preset, <code>dbt-bouncer init</code> will write you a config file to edit.</p>
+
+
+<p class="wp-block-paragraph">Once you have a config you are happy with, it belongs in two places.</p>
+
+
+<ol class="wp-block-list">
+
+<li>The first is <a href="https://pre-commit.com/" rel="nofollow noopener" target="_blank">pre-commit</a>, so it fires before the code leaves a developer&#8217;s machine:</li>
+
+</ol>
+
+
+<pre><code># .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/godatadriven/dbt-bouncer
+    rev: v4.0.0
+    hooks:
+      - id: dbt-bouncer
+        args: ["--config-file", "dbt-bouncer.yml"]
+</code></pre>
+
+
+<ol class="wp-block-list">
+
+<li>The second is CI, so a developer who skips the hook (or does not have the hook set up) does not skip the check.</li>
+
+</ol>
+
+
+<h2 class="wp-block-heading">Step two: make the conventions readable by the agent</h2>
+
+
+<p class="wp-block-paragraph">A failing <code>pre-commit</code> or CI tells you that an agent broke a convention. It tells the agent nothing: it writes a model, the hook or CI fails and a developer feeds the failure back (or you ask the agent to parse the failure logs). That loop works, but it burns a cycle every time, and the agent is no wiser as to the <em>why</em> behind the failing check.</p>
+
+
+<p class="wp-block-paragraph"><code>dbt-bouncer</code> v4 closes the loop by letting the agent run the checks itself via an MCP server. This is an optional feature and is of most use when adding <code>dbt-bouncer</code> to a pre-existing dbt project.</p>
+
+
+<pre><code>pip install 'dbt-bouncer[mcp]'
+</code></pre>
+
+
+<pre><code>{
+  "mcpServers": {
+    "dbt-bouncer": {
+      "command": "dbt-bouncer",
+      "args": ["mcp"]
+    }
+  }
+}
+</code></pre>
+
+
+<p class="wp-block-paragraph">That registers an MCP server exposing four tools: <code>list_checks</code>, <code>explain_check</code>, <code>read_project_config</code> and <code>run_checks</code>. Before it writes anything, the agent can read the project&#8217;s config and see which conventions apply. After it writes, it can run the checks and fix its own output. The pull request you eventually read is one that already passes.</p>
+
+
+<p class="wp-block-paragraph">Every check in v4 has a stable rule code, and you can ask about one from the command line as well as via the <code>explain_check</code> tool:</p>
+
+
+<pre><code>dbt-bouncer explain MO020
+</code></pre>
+
+
+<pre><code>╭─ check_model_description_contains_regexp_pattern (MO020) ──────────╮
+│ Models must have a description that matches the provided pattern.  │
+│                                                                    │
+│ !!! info "Rationale"                                               │
+│     A free-text description field is easy to fill with             │
+│     placeholder or low-quality content. Requiring descriptions to  │
+│     match a pattern ensures that documentation meets a baseline    │
+│     standard of usefulness rather than just being non-empty.       │
+╰────────────────────────────────────────────────────────── manifest ─╯
+</code></pre>
+
+
+<p class="wp-block-paragraph">The rationale is the part that changes agent behaviour. Told only that a check failed, an agent will do the smallest thing that makes the message go away, often the wrong thing. Told why the rule exists, it tends to fix the underlying problem.</p>
+
+
+<p class="wp-block-paragraph">For <a href="https://claude.com/product/claude-code" rel="nofollow noopener" target="_blank">Claude Code</a> users, the repository doubles as a plugin and ships a <a href="https://github.com/godatadriven/dbt-bouncer/tree/main/skills/suggesting-dbt-bouncer-checks" rel="nofollow noopener" target="_blank">skill</a> that reads an existing dbt project and proposes a config built from the conventions already present in it. It is a pragmatic way to start: adopt what you are already doing, then tighten.</p>
+
+
+<h2 class="wp-block-heading">Step three: make the exit code worth believing</h2>
+
+
+<p class="wp-block-paragraph">The first two steps put the agent in a loop where it runs the checks itself. An agent reads the exit code, records the step as done and moves on to the next task.</p>
+
+
+<p class="wp-block-paragraph">In v4 exit codes tell you which kind of failure you have:</p>
+
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>All checks passed</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>At least one check failed</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Config error, including a custom check that would not import</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>A dbt artifact is missing or was generated by an unsupported dbt version</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>The config matched no resources, so nothing ran</td>
+</tr>
+</tbody>
+</table>
+
+<p class="wp-block-paragraph">A pipeline that treats any non-zero code as failure keeps working unchanged. A pipeline that treats <code>1</code> as the only failure needs updating, because a misconfigured run can now be told apart from one that found problems.</p>
+
+
+<h2 class="wp-block-heading">Turning this on where you already have violations</h2>
+
+
+<p class="wp-block-paragraph">If you point <code>--preset strict</code> at a mature dbt project, you will get hundreds, possibly thousands, of failures. Nobody schedules a cleanup sprint for that, so the usual outcome is that the tool gets switched off.</p>
+
+
+<p class="wp-block-paragraph">v4 adds a baseline for this:</p>
+
+
+<pre><code>dbt-bouncer baseline --config-file dbt-bouncer.yml
+git add .dbt-bouncer-baseline.json
+dbt-bouncer run --baseline .dbt-bouncer-baseline.json
+</code></pre>
+
+
+<p class="wp-block-paragraph">The first command records today&#8217;s failures. After that, only failures absent from the baseline fail the build. Existing debt is visible but not blocking. There is also a <code>--state</code> flag, which compares against a directory of artifacts from a previous run instead of a file.</p>
+
+
+<p class="wp-block-paragraph">This suits agent-written code: the model your agent wrote this morning is held to the full standard. The model somebody wrote in 2022 is not, until someone chooses to touch it.</p>
+
+
+<h2 class="wp-block-heading">Running this on dbt 2.0</h2>
+
+
+<p class="wp-block-paragraph"><code>dbt-bouncer</code> v4 runs against dbt 2.0 with no config change, because dbt 2.0 emits the same artifact schemas as dbt 1.x. Every check that worked before still works.</p>
+
+
+<p class="wp-block-paragraph">What did change is how you generate <code>catalog.json</code>:</p>
+
+
+<ul class="wp-block-list">
+
+<li><code>pip install dbt</code> gives you the Fusion CLI, which writes <code>catalog.json</code>. <code>pip install dbt-oss</code> gives you the Apache-2.0 build, which writes its catalog as Parquet instead. If you run catalog checks, use <code>dbt</code>.</li>
+
+
+<li><code>--write-catalog</code> is no longer available on <code>dbt build</code>. Run <code>dbt compile --write-catalog</code> first, then <code>dbt build</code>, in that order.</li>
+
+</ul>
+
+
+<p class="wp-block-paragraph">If a catalog is missing while catalog checks are configured, v4 tells you so and exits <code>3</code> instead of skipping them.</p>
+
+
+<h2 class="wp-block-heading">Where this leaves you</h2>
+
+
+<p class="wp-block-paragraph">Conventions in a dbt project have always lived in documentation that nothing enforced. Agents have made that harder to ignore, because an agent cannot read your Confluence page and will not ask you what you meant.</p>
+
+
+<p class="wp-block-paragraph">So write the conventions down as checks, give the agent access to them, and make sure the exit code tells it what actually went wrong.</p>
+
+
+<p class="wp-block-paragraph"><code>dbt-bouncer</code> v4 is out now. The <a href="https://godatadriven.github.io/dbt-bouncer/stable/migration/v4/" rel="nofollow noopener" target="_blank">migration guide</a> covers the breaking changes, and the <a href="https://github.com/godatadriven/dbt-bouncer" rel="nofollow noopener" target="_blank">repository</a> is the place to start.</p>
+
+
+<hr class="wp-block-heading" />
+
+
+<p class="wp-block-paragraph">Are you part of an organisation looking into implementing best practices around dbt? Our analytics engineer consultants are here to help – just contact us and we&#8217;ll get back to you soon. Or are you an analyst, analytics engineer or data engineer interested in learning more about dbt? Check out our <a href="https://xebia.com/academy/nl/training/dbt-learn/">dbt Learn</a> course at Xebia Academy or have a look at our <a href="https://xebia.com/careers/other/?filters=Data-%26-AI+Netherlands">job openings</a>.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
