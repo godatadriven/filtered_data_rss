@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>How AI is Changing the Data Modeling Process</title>
+      <link>https://xebia.com/articles/how-ai-is-changing-data-modeling-process/</link>
+      <guid>https://xebia.com/?post_type=articles&amp;p=165781</guid>
+      <pubDate>Wed, 21 Oct 2026 21:14:07 +0000</pubDate>
+      <dc:creator>Ricardo Granados</dc:creator>
+      <description>Let’s find out how this data modeling is being affected by AI in a dramatic way. </description>
+      <content:encoded><![CDATA[<div>
+  <h1><strong>How AI is Changing the Data Modeling Process</strong></h1>
+  <p>Let’s find out how this data modeling is being affected by AI in a dramatic way. </p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph">For years, the analytics engineer&#8217;s job has been strictly defined by the pipeline: extract here, transform there, join these tables, schedule that job. It was meticulous, sequential, and largely manual work. But a new generation of agentic AI workflows is reshaping that reality, and the role of the data engineer is shifting along with it.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Xebia’s whitepaper <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" target="_blank" rel="noreferrer noopener">Evolving Data Modelling for AI</a> explores this change, exploring several areas where data modeling solves real business problems, from business alignment and warehouse migration to scalability and AI readiness.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">Let’s find out how this data modeling process is being affected by AI in a dramatic way. </p>
+
+
+
+<h2 class="wp-block-heading"><strong>From step-by-step pipelines to reviewing AI-proposed models</strong> </h2>
+
+
+
+<p class="wp-block-paragraph">Rather than building pipelines step by step, as it was in the past, users can now interact with agents that analyze data patterns, propose transformations, and guide the sequence of steps from raw data to a usable dataset. The engineer&#8217;s role is transformed, now being one of review, adjustment, and approval, it has become a fully iterative workflow.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">This shift makes self-service analytics more realistic than ever. Business users are now able to ask questions in plain language, and AI assistants can propose the joins, transformations, and metric definitions needed to answer them. The path from raw data to insight gets shorter.&nbsp;&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">But this new process also raises one critical question: what happens when the AI confidently proposes a model that&#8217;s just plain wrong?&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Why AI-ready data needs stronger governance</strong></h2>
+
+
+
+<p class="wp-block-paragraph">LLMs depend on well-documented semantic layers to navigate complex schemas. This is a clear advantage over the past but in the absence of clear boundaries, AI tools can hallucinate queries and they can do so with total confidence. As the whitepaper puts it, the same inconsistency that confuses humans now drives hallucinations at machine scale, propagated across every dashboard and downstream report that reads from the same model.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">This is why governance matters more than ever. As AI supports more decisions, it becomes more important to understand how those decisions are made, who is responsible, and how they can be traced. A solid data model is the layer that makes all of this possible.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">In the <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" target="_blank" rel="noreferrer noopener">Evolving Data Modeling for AI</a> whitepaper, we propose an AI-Readiness checklist that captures what a solid data model actually looks like in practice: </p>
+
+
+
+<ol start="1" class="wp-block-list">
+<li>Canonical entities and defined identifiers (e.g., customer_key) that mean the same thing across operational and analytical systems. </li>
+</ol>
+
+
+
+<ol start="2" class="wp-block-list">
+<li>Documented metric definitions and formulas, including units and grain, so an AI doesn&#8217;t hallucinate false definitions. </li>
+</ol>
+
+
+
+<ol start="3" class="wp-block-list">
+<li>Business rules, thresholds, and exceptions agreed upon by the business and encoded in the model logic. </li>
+</ol>
+
+
+
+<ol start="4" class="wp-block-list">
+<li>Field-level lineage, where each field comes from, how it&#8217;s transformed, how often it updates, and what &#8220;current&#8221; means. </li>
+</ol>
+
+
+
+<ol start="5" class="wp-block-list">
+<li>Access controls, privacy tags, and internal policies in place before data is used to develop AI systems. </li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">A data model based on these standards will actually be an essential tool for your company’s data modeling and avoid future issues and potential AI hallucinations.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>The three context layers AI needs&#8230; and the one it&#8217;s missing</strong> </h2>
+
+
+
+<p class="wp-block-paragraph">Xebia’s Data modeling whiepaper also describes the three layers in which data systems carry context.&nbsp; They are:&nbsp;</p>
+
+
+
+<ol start="1" class="wp-block-list">
+<li>Implicit &#8211; the shape of the data itself: column names, value patterns, what&#8217;s present and what&#8217;s missing. </li>
+</ol>
+
+
+
+<ol start="2" class="wp-block-list">
+<li>Explicit &#8211; DDL statements, foreign keys, joins, schema files, documentation. This is the main layer AI gets, and the only one reliably captured anywhere. </li>
+</ol>
+
+
+
+<ol start="3" class="wp-block-list">
+<li>Human &#8211; tribal knowledge, business rules, the reason a column means something different on Tuesdays, the annual data gap because one country doesn&#8217;t observe daylight saving time. </li>
+</ol>
+
+
+
+<p class="wp-block-paragraph">When AI fails at a data-modeling task, the missing piece is almost always the human layer. <a href="https://joereis.github.io/practical_data_data_eng_survey/" target="_blank" rel="noreferrer noopener nofollow">Joe Reis&#8217;s 2026 State of Data Engineering</a> survey outlines this issue quite concretely: 82% of practitioners use AI tools daily for data work, but only 11% say their data modeling is going well. The conceptual phase of data modeling, that is externalizing the human layer into a written and shared model, is what is needed to close that gap.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>Why agentic workflows depend on a semantic foundation</strong> </h2>
+
+
+
+<p class="wp-block-paragraph">It is necessary to accept that while a new generation of agentic workflows makes self-service more realistic and shortens the path from raw data to insight, Large Language Models (LLMs) still depend on well-documented semantic layers to navigate complex schemas. Without clear naming, well-defined metrics, and a single source of truth, AI assistants invent joins, misread grain, and produce outputs that look right until they&#8217;re checked.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">We&#8217;ve seen this distinction be the deciding factor again and again. Scanning thousands of undocumented SQL objects with AI support produced a usable taxonomy in hours rather than weeks, but that is not “magic”. This process only works because the team committed to capturing the missing human context as it surfaced, rather than assuming the tool would supply it.&nbsp;</p>
+
+
+
+<p class="wp-block-paragraph">The same logic applies to the &#8220;chat with your data&#8221; promise (text2SQL). These tools only work as well as the semantic layer underneath them. When a business user doesn&#8217;t know how to read SQL, the model serves as the last line of defense against a wrong answer. If that model has already inherited inconsistencies and contradictions, wrong answers will abound.&nbsp;</p>
+
+
+
+<h2 class="wp-block-heading"><strong>What next?</strong> </h2>
+
+
+
+<p class="wp-block-paragraph">This post only covers one part of the story: how AI is changing the way data models get built and why a solid semantic foundation matters more than ever. Xebia’s whitepaper <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" data-type="link" data-id="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/">Evolving Data Modeling for AI</a> goes further, with: </p>
+
+
+
+<ul class="wp-block-list">
+<li>The full AI-Readiness Checklist, with the question to ask behind each of the five points </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li>The three context layers (implicit, explicit, human) and why the human layer is the one AI is missing </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li>Seven areas where data modeling solves real business problems, from business alignment and warehouse migration to data integration, clear data descriptions, efficient reporting, and scalability </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li>Practical examples drawn from real client engagements </li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"></p>
+
+
+
+<p class="wp-block-paragraph">&#8212;-</p>
+
+
+
+<p class="wp-block-paragraph"><em>The whitepaper was developed by Ricardo Granados Lopez, with contributions from Jeziel Mateus de Abreu, Max Poirault, Camila Birocchi, and other Xebia experts.</em></p></article>
+
+
+
+
+    <div>
+    <h2><strong>Frequently asked questions</strong> </h2>
+  </div>
+
+
+<div>
+  <h2></h2>
+  <p><strong>Frequently asked questions</strong> </p>
+  <ul>
+    <li>
+  <h2>How is AI changing data engineering?</h2>
+  <p>Instead of building pipelines step by step, users now interact with agents that analyze data patterns, propose transformations, and guide the steps from raw data to a usable dataset. The user reviews, adjusts, and approves, so the workflow becomes iterative rather than predefined. </p></li>
+
+
+<li>
+  <h2>What is AI-ready data?</h2>
+  <p>Data that passes the five checks of the AI-Readiness Checklist: canonical entities, documented metrics, defined business rules, known lineage and freshness, and access and privacy controls in place before AI systems are built on it. </p></li>
+
+
+<li>
+  <h2>Why does AI hallucinate SQL queries? </h2>
+  <p>Without clear boundaries or a documented semantic layer, AI tools can confidently hallucinate queries. For example, an AI assistant pointed at multiple definitions of “profit” will pick one, or blend them, and answer with total confidence.</p></li>
+
+
+<li>
+  <h2>Which context layer is missing when AI fails at data modeling</h2>
+  <p>Almost always the human layer: tribal knowledge and business rules that were never written down. Data modeling makes that layer explicit.</p></li>  </ul>
+</div>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
