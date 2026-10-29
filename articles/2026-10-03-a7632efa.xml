@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Testability and Reliability in Agentic Systems</title>
+      <link>https://xebia.com/blog/testability-and-reliability-in-agentic-systems/</link>
+      <guid>https://xebia.com/?p=163376</guid>
+      <pubDate>Sat, 03 Oct 2026 15:45:00 +0000</pubDate>
+      <dc:creator>Prashant Srivastava</dc:creator>
+      <description>&lt;p&gt;Testability, not better prompting, is what makes agentic systems reliable. Decompose the work, validate outcomes, measure repeated runs, gate risky actions, and isolate execution.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<div>
+  <h1>Testability and Reliability in Agentic Systems</h1>
+  <p></p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph">Agentic systems are moving beyond conversational and simple knowledge agents into operational workflows. They may support decisions, coordinate tasks, handle requests, trigger actions, or interact with enterprise systems. As adoption accelerates and these systems become part of mission-critical workflows, conversational fluency is no longer enough. A system may sound convincing and still make the wrong decision, take the wrong action, or behave inconsistently across similar situations. In agentic systems, reliability is rarely something you add through prompting alone. The real question is whether the system around the agent is testable, observable, and resilient when things go wrong. While observability is important in its own right, this post focuses specifically on testability and reliability, which should be discussed together. Both depend on how the system is designed: how work is decomposed, how outputs are validated, where humans stay in the loop, and how failures are contained.</p>
+
+
+
+
+<h2 class="wp-block-heading">Testable architecture</h2>
+
+
+
+
+<p class="wp-block-paragraph">An agent given a broad instruction prompt and access to many tools is inherently difficult to test. When the outcome is wrong, it is hard to tell whether the failure came from poor planning, weak prompting, incorrect tool use, hidden assumptions, or an unintended side effect.</p>
+
+
+
+
+<p class="wp-block-paragraph">A more testable design breaks the system into narrower components or sub-agents with explicit responsibilities and outputs. For example:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>one component plans</li>
+<li>one gathers or retrieves context</li>
+<li>one takes action</li>
+<li>one verifies the outcome</li>
+<li>one decides whether to continue, retry, escalate, or stop</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">This decomposition creates two things: failure boundaries and test boundaries. When each stage has a clear purpose, it becomes easier to locate where things went wrong. And when each stage is expected to produce a specific outcome, it becomes easier to validate whether it actually succeeded.</p>
+
+
+
+
+<p class="wp-block-paragraph">The principle is simple: a stage is not complete because the agent says it is. It is complete when it has produced the expected outcome in a form the platform can verify.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Testability: monolithic agent vs decomposed pipeline" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/10/testability-and-reliability-in-agentic-systems-testable-architecture.png" title="testability"></p>
+
+
+
+
+<h2 class="wp-block-heading">Reliability with repeated success</h2>
+
+
+
+
+<p class="wp-block-paragraph">Traditional software tests often ask a binary question: did the code pass or fail? That works for deterministic systems, but it is insufficient for agentic systems. An agent may complete a task in one run and fail in some of the runs when the same scenario is repeated 10 or 100 times. Such a system is not reliable in an operational sense.</p>
+
+
+
+
+<p class="wp-block-paragraph">That is why reliability for agents should usually be measured across repeated execution. The more useful questions are:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>how often does the system complete the task successfully</li>
+<li>how stable is its behavior across repeated attempts and realistic variations in context</li>
+<li>which failure modes recur most often and how recoverable they are</li>
+<li>what success threshold is acceptable for this class of task</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">This moves evaluation away from &#8220;it passed the test&#8221; and towards reliability scoring. That shift matters even more for workflows involving multiple agents, complex reasoning, and tool interactions.</p>
+
+
+
+
+<p class="wp-block-paragraph">In practice, that means running the same scenario multiple times, measuring the success rate, and deciding whether the result is good enough for the intended level of autonomy. For example, a scenario that passes 17 out of 20 runs has an 85% success rate. That may be fine for an assistant that drafts a proposal for human review, but not for one that applies changes unattended with a 95% target.</p>
+
+
+
+
+<p class="wp-block-paragraph">It also helps to be precise about what &#8220;success&#8221; means. <em>pass@k</em> (<a href="https://arxiv.org/abs/2107.03374" rel="nofollow noopener" target="_blank">Chen et al., 2021</a>) asks whether the agent succeeds in at least one of k attempts, which suits workflows where a retry or human pick is cheap. <em>pass^k</em> (<a href="https://arxiv.org/abs/2406.12045" rel="nofollow noopener" target="_blank">τ-bench</a>) asks whether it succeeds in all k attempts, which is the more honest measure when every run touches real systems. The two numbers can differ dramatically for the same agent.</p>
+
+
+
+
+<h2 class="wp-block-heading">Validate outcomes, not just dialogues</h2>
+
+
+
+
+<p class="wp-block-paragraph">One of the easiest traps in agent evaluation is to over-focus on the transcript. A response can look coherent, cautious, and well-structured while the actual work is incomplete or wrong.</p>
+
+
+
+
+<p class="wp-block-paragraph">For action-taking systems, the primary object of testing should be the side effect:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>Did the system produce the expected artifact, change, or decision?</li>
+<li>Did it act on the correct resource, record, or environment?</li>
+<li>Did the action have the intended result?</li>
+<li>Did it avoid unintended changes outside its scope?</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">This matters because the system state is the real output. The conversation is only a trace of how the output was attempted.</p>
+
+
+
+
+<p class="wp-block-paragraph">Good testing therefore inspects artifacts and execution results directly. It checks the actual outputs of the system: changed records, created tickets, updated documents, emitted events, generated code, or downstream state transitions. It does not stop at &#8220;the explanation sounded right.&#8221;</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Validate Outcomes, Not Dialogues" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/10/testability-and-reliability-in-agentic-systems-validate-outcomes.png" title="testability"></p>
+
+
+
+
+<p class="wp-block-paragraph">This also leads to a more mature style of assertion. Not everything needs byte-for-byte matching. Some outputs should be checked strictly, such as required schema fields or safety-critical parameters. Other outputs may need structural or semantic checks that allow harmless variation. Reliability improves when validation is strict where meaning matters and flexible where formatting variance is acceptable.</p>
+
+
+
+
+<h2 class="wp-block-heading">Execution is the real source of truth</h2>
+
+
+
+
+<p class="wp-block-paragraph">Checking state tells you what the agent changed. Executing its output tells you whether that output actually works. An agent may produce an answer that looks plausible but does not hold up in execution. It can draft code that does not run, trigger a workflow with the wrong parameters, or make a recommendation that falls apart when checked against the underlying system state.</p>
+
+
+
+
+<p class="wp-block-paragraph">That is why testing agentic systems should end at execution wherever possible. For example:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>If the system writes code, run it.</li>
+<li>If it takes an action through tools or APIs, verify the resulting state.</li>
+<li>If it generates configuration or workflow steps, validate them in a safe environment.</li>
+<li>If it makes a claim about the world, check that claim against a trusted source of truth.</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">Execution closes the gap between &#8220;this seems reasonable&#8221; and &#8220;this actually works.&#8221; With this step, the operational correctness of an agentic system can be measured.</p>
+
+
+
+
+<h2 class="wp-block-heading">Supervised autonomy as a reliability control</h2>
+
+
+
+
+<p class="wp-block-paragraph">It is common to discuss autonomy as if more autonomy automatically means a better system. In practice, that is often the wrong optimization target. For many workflows, especially where changes are semantic or high impact, human approval is not a weakness in the design. It is a deliberate reliability control.</p>
+
+
+
+
+<p class="wp-block-paragraph">Approval gates are especially useful when the system is:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>making ambiguous decisions with business impact</li>
+<li>choosing between multiple plausible actions</li>
+<li>changing production-facing systems or user-visible outputs</li>
+<li>operating with incomplete domain context</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">In those cases, a strong pattern is supervised autonomy: let the system analyze, propose, prepare, and even draft the final artifacts, but require confirmation before irreversible or high-cost mutations. When the system is uncertain, or a run keeps failing verification, it should escalate to a human rather than retry indefinitely. For more on designing these checkpoints, see <a href="https://xebia.com/blog/responsible-agentic-workflows/">Responsible Agentic Workflows for Enterprise AI</a>.</p>
+
+
+
+
+<p class="wp-block-paragraph">That improves reliability in two ways. It lowers the blast radius of wrong decisions, and it makes the workflow easier to reason about in tests because the expected path includes explicit pause points and decision boundaries.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Supervised Autonomy Workflow" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/10/testability-and-reliability-in-agentic-systems-supervised-autonomy.png" title="testability"></p>
+
+
+
+
+<h2 class="wp-block-heading">Isolation makes failures containable and tests repeatable</h2>
+
+
+
+
+<p class="wp-block-paragraph">Reliable agentic systems need controlled execution environments.</p>
+
+
+
+
+<p class="wp-block-paragraph">Isolation is often discussed as a security concern, but it is equally important for testability. If multiple runs share mutable state, side effects become harder to reason about and failures become harder to reproduce.</p>
+
+
+
+
+<p class="wp-block-paragraph">Isolation can take several forms:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>isolated execution contexts</li>
+<li>scoped permissions and resources</li>
+<li>temporary or reversible working state</li>
+<li>bounded tool access</li>
+<li>cleanup and rollback mechanisms</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">This gives two concrete advantages. Tests become more repeatable because runs do not contaminate one another. And operational risk becomes easier to manage because a failed or misbehaving agent is constrained to a smaller blast radius.</p>
+
+
+
+
+<p class="wp-block-paragraph">For systems that can write code, alter data, or modify infrastructure, isolation is not optional engineering hygiene. It is part of the reliability model.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Isolation — Containable Failures, Repeatable Tests" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/10/testability-and-reliability-in-agentic-systems-isolation.png" title="testability"></p>
+
+
+
+
+<h2 class="wp-block-heading">Putting the principles to work</h2>
+
+
+
+
+<p class="wp-block-paragraph">These principles are easier to understand when grounded in a concrete implementation. In one project involving agent-supported ELT workflows, they showed up in a practical way:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>the workflow was decomposed into narrower stages rather than one monolithic agent</li>
+<li>each stage was expected to return specific artifacts</li>
+<li>generated files were validated, not just described</li>
+<li>runtime execution was used to confirm correctness</li>
+<li>users were asked to approve semantic decisions before final changes were applied</li>
+<li>runs were isolated through session-scoped resources</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">The project itself is less important than the pattern it illustrates. Reliability did not come from a particularly persuasive prompt. It came from engineering constraints around the model. If your agents generate dbt code, <a href="https://xebia.com/blog/guardrails-for-ai-written-dbt-projects/">Guardrails for AI-written dbt projects</a> shows the same idea applied with automated checks.</p>
+
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+
+<p class="wp-block-paragraph">The most useful way to think about reliable agentic systems is not &#8220;How do I make the model smarter?&#8221; It is &#8220;How do I make the system testable?&#8221;</p>
+
+
+
+
+<p class="wp-block-paragraph">Once agents can act on real systems, reliability depends on more than model quality. It depends on architectural boundaries, repeated-run evaluation, outcome validation, execution-based checks, human approval where needed, and isolated runtimes.</p>
+
+
+
+
+<p class="wp-block-paragraph">That is the shift that matters. Agentic systems stop looking like demos when they are built so their behavior can be tested, constrained, and trusted.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
