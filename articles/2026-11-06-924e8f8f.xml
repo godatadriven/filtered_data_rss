@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>How Small Can the Server Room Get? I Went to GTC Berlin for an Answer</title>
+      <link>https://xebia.com/blog/gtc-hardware-small-teams/</link>
+      <guid>https://xebia.com/?p=168667</guid>
+      <pubDate>Fri, 06 Nov 2026 13:30:00 +0000</pubDate>
+      <dc:creator>Ricardo Granados</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>How Small Can the Server Room Get? I Went to GTC Berlin for an Answer</h1>
+  <p></p>
+</div>
+
+<article>
+  <h1 class="wp-block-heading">How Small Can the Server Room Get? I Went to GTC Berlin for an Answer</h1>
+
+
+
+
+<p class="wp-block-paragraph">My father used to tell me about computing at university. He punched his program onto cards, handed the stack in, and waited overnight for it to run. If there was a compilation error, he fixed the card and queued again, so one typo could cost him a day.</p>
+
+
+
+
+<p class="wp-block-paragraph">I thought about that story at GTC Berlin in October. Today, that scene plays out in research labs: PhD students queueing for time on the one machine that can run the models they need. What I saw in Berlin is that the queue is getting shorter, because the machine is shrinking to a size that fits in the same room.</p>
+
+
+
+
+<h2 class="wp-block-heading">From rack to backpack</h2>
+
+
+
+
+<p class="wp-block-paragraph">Jensen Huang&#8217;s keynote covered the whole range. At one end are the AI factories: Vera Rubin, with racks where dozens of GPUs work as one. He put the progress in one sentence: &#8220;In the course of the last 10 years we&#8217;ve improved AI performance by 1 million times.&#8221;</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Jensen Huang on stage at GTC Berlin showing a compute tray" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/gtc-hardware-small-teams-jensen-keynote-compute-tray.jpg" title="local"> <em>Jensen Huang holding up the Vera Rubin liquid-cooled compute tray on stage at GTC Berlin. Photo by Julian de Ruiter.</em></p>
+
+
+
+
+<p class="wp-block-paragraph">At the other end of the same keynote he held up a computer you can carry, which is the end of the range that matters for a small team or a lab.</p>
+
+
+
+
+<p class="wp-block-paragraph">At the back of the exhibition hall, a demo by an NVIDIA engineer made the point better than any slide. Two Dell towers sat under a wooden desk running DGX Station hardware. Next to them, a sign: thirty developers working off the network, at the same time. On the screen, a team of thirty AI agents was building and shipping a website with no internet connection, all running locally across those two boxes. What kept it safe deserves its own post, but the immediate takeaway was clear: the hardware under that desk was enough for an entire team.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Two DGX Stations under a desk at GTC Berlin, running a live demo of thirty AI agents" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/gtc-hardware-small-teams-demo-hardware-two-dgx-stations.jpg" title="local"> <em>The two DGX Stations running thirty AI agents off the network.</em></p>
+
+
+
+
+<h2 class="wp-block-heading">What I said before</h2>
+
+
+
+
+<p class="wp-block-paragraph">In my newsletter, I have explored this idea for several months.</p>
+
+
+
+
+<p class="wp-block-paragraph">&#8220;Owning your inference&#8221; means running AI models on machines you control, instead of renting every answer from a cloud provider per token. Your data stays in your building, and after the purchase your cost is mostly electricity.</p>
+
+
+
+
+<p class="wp-block-paragraph">In September I asked <a href="https://www.linkedin.com/pulse/navigating-data-ai-landscape-ricardo-angel-granados-l%C3%B3pez-9poze" rel="nofollow noopener" target="_blank">how small the server room could get</a>. My answer was that a cluster of a few capable machines can serve a whole team at once, and that a focused investment in such a cluster every few years can make more sense than building a full server room. You keep availability, sovereignty and privacy, as long as you manage it well.</p>
+
+
+
+
+<p class="wp-block-paragraph">I also wrote down the catches. The week before, I found that <a href="https://www.linkedin.com/pulse/navigating-data-ai-landscape-ricardo-angel-granados-l%C3%B3pez-szgwe" rel="nofollow noopener" target="_blank">hardware prices were going up, not down</a>, and that on-premises hardware only pays off if you keep it busy. Back in June I was more sceptical still: <a href="https://www.linkedin.com/pulse/navigating-data-ai-landscape-ricardo-angel-granados-l%C3%B3pez-qlige/" rel="nofollow noopener" target="_blank">&#8220;I do not think building your own GPU cluster is the answer for most teams.&#8221;</a> Walking through Hall 2 in Berlin, that sentence was challenged faster than I expected: a cluster of capable machines is now within reach of a small team. The catches are still real: most of these machines cannot be ordered yet, shipping will take time, and rising memory prices keep pushing the cost up, so how much you need to invest remains an open question.</p>
+
+
+
+
+<h2 class="wp-block-heading">Two shapes of the same idea</h2>
+
+
+
+
+<p class="wp-block-paragraph">The hardware on the GTC floor came in two shapes.</p>
+
+
+
+
+<p class="wp-block-paragraph"><strong>In your backpack.</strong> The RTX Spark is a new line of PCs NVIDIA built with Microsoft: one petaflop and 128 GB of memory. On stage, Jensen held it in one hand and compared it with the DGX-1 he delivered to OpenAI in 2016, which had the same specs and &#8220;took two people to carry upstairs&#8221;.</p>
+
+
+
+
+<p class="wp-block-paragraph">Give one to each person, or stack a few into a cluster. The conference floor had the newsletter&#8217;s &#8220;cluster of small machines&#8221; on display as a product: a rack of DGX Sparks, wired together with their own switches and storage.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="A rack of DGX Spark systems with networking and storage on display at GTC Berlin" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/gtc-hardware-small-teams-spark-cluster-rack.jpg" title="local"> <em>A small cluster in a rack: DGX Spark units and ASUS Ascent GX10 systems, wired together with dedicated switches and storage.</em></p>
+
+
+
+
+<p class="wp-block-paragraph"><strong>In the building.</strong> The DGX Station takes the other route and puts everything in one deskside box: 20 petaflops of FP4 AI performance, and two can be linked together, as in the demo. I was told at the booth that each costs around 100,000 dollars and draws about 1,800 watts. For a small office, a research lab or a university department, that buys one machine everyone shares, with no data leaving the room.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="DGX Station for Windows from ASUS, Dell and Gigabyte at GTC Berlin" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/gtc-hardware-small-teams-dgx-station-for-windows-lineup.jpg" title="local"> <em>DGX Station for Windows from three vendors. NVIDIA announced availability arriving in December.</em></p>
+
+
+
+
+<p class="wp-block-paragraph">In a lab with a single DGX Station, my father&#8217;s punched-card queue returns: researchers scheduling token budgets and booking slot times on the quiet box down the hall.</p>
+
+
+
+
+<h2 class="wp-block-heading">Who should care</h2>
+
+
+
+
+<p class="wp-block-paragraph">Pay-per-token stops making sense when the work never stops or the data cannot leave the building. These are the use cases I would look at first, and each one was on the floor in Berlin:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li><strong>Continuous streams of signals.</strong> A security team made of agents and subagents, watching infrastructure around the clock. Right next to the OpenShell demo, a telecom demo showed 6G coverage planning: always-on analysis that would burn through tokens on an API.</li>
+<li><strong>Sensitive data.</strong> Healthcare providers and industrial engineering teams like Siemens showed cases where keeping data strictly on premises is non-negotiable.</li>
+<li><strong>Hardware in the loop and digital twins.</strong> Training robots, planning routes, simulating networks. The keynote&#8217;s example was a small robot duck, trained in a digital twin on an RTX Spark before the policy went into the real robot.</li>
+<li><strong>Image, video and audio generation.</strong> Media work is heavy and repetitive. Even the website in the demo got its images from a model running locally.</li>
+</ul>
+
+
+
+
+<h2 class="wp-block-heading">The hybrid architecture</h2>
+
+
+
+
+<p class="wp-block-paragraph">Local compute complements cloud infrastructure rather than replacing it. The architecture that makes practical sense is a clear division of labor: fast local models handle high-volume throughput, while cloud-hosted frontier models manage high-level orchestration and validation. Jensen described the same split in the robot demo: run everything locally &#8220;except when I need to burst larger workloads to cloud&#8221;.</p>
+
+
+
+
+<p class="wp-block-paragraph">Tokens were the theme of the <a href="https://www.youtube.com/watch?v=PrA_ayyy22E" rel="nofollow noopener" target="_blank">pre-keynote sessions</a>, where one line summed up the mood: &#8220;In the age of AI, intelligence tokens are the new currency.&#8221; A hybrid setup keeps that spending predictable and within budget, while frontier models stay available when the work needs them. Routing the right work to the right model on the right infrastructure is the new budgeting act, and it reminds me of the years when data and analytics teams had to decide what ran on-premises and what ran in the cloud. Another speaker in the same sessions described the shift I care most about: &#8220;rather than being only a token consumer, you can also be a token producer in this token economy&#8230; It gives you some agency. It gives you choice.&#8221;</p>
+
+
+
+
+<h2 class="wp-block-heading">What changed my mind, and what didn&#8217;t</h2>
+
+
+
+
+<p class="wp-block-paragraph">What changed: two deskside boxes running a team of thirty showed me that, for a small team or a lab, owning its inference is now a real option without a server room.</p>
+
+
+
+
+<p class="wp-block-paragraph">What did not change: expensive hardware only pays off if it is busy, and local models still struggle with long, multi-step reasoning. Those are the questions to answer before you buy.</p>
+
+
+
+
+<p class="wp-block-paragraph">A petaflop that took two people to carry upstairs in 2016 now fits in a backpack. My bet is that this hardware keeps getting smaller and more affordable, sold in bundles that make sense for a ten-person team, though that is a prediction and time will tell.</p>
+
+
+
+
+<p class="wp-block-paragraph">How to keep thirty agents on those two boxes safe and coordinated is the subject of the next post.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
