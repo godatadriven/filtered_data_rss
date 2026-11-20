@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>How to Stop Dashboard Sprawl and Restore Trust in Your BI </title>
+      <link>https://xebia.com/blog/dashboard-sprawl-trust-in-your-bi/</link>
+      <guid>https://xebia.com/?p=170193</guid>
+      <pubDate>Thu, 19 Nov 2026 09:31:01 +0000</pubDate>
+      <dc:creator>Thom van Engelenburg</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>How to Stop Dashboard Sprawl and Restore Trust in Your BI</h1>
+  <p>See why dashboard-driven design causes it and how a warehouse data model creates one source of truth.</p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph"><strong>Key takeaways </strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The cause: </strong>dashboard-driven design, where every stakeholder request becomes its own report with logic built fresh inside the BI tool.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The fix: </strong>do most of the data model, especially business logic and reporting tables, in the data warehouse, and keep the BI tool for simple operations.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>The result</strong>: fewer dashboards, lower maintenance costs, consistent metrics and a single source of truth, so business users can trust the number again.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">As dashboards multiply, trust in your BI falls: the same question gets different answers, and business users stop believing the numbers.</p></article>
+
+
+
+
+<article>
+  <p class="wp-block-paragraph">It can start with some quite innocent steps. Perhaps marketing wants a campaign ROI report, or finance is asking for a revenue breakdown. Each of these requests is reasonable on its own, so the data team builds it. Then comes another. And then another. Before long, you can have a few hundred dashboards, contradictory numbers between teams, and stakeholders who no longer trust what they see.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>What is dashboard sprawl?</strong> Dashboard sprawl is the uncontrolled growth in the number of dashboards across an organization. Each new request is answered with a new, standalone report rather than by extending a shared model, leading to duplicated logic, contradictory numbers, rising maintenance costs and declining trust in data.</p>
+
+
+
+<p class="wp-block-paragraph">Dashboard sprawl, one of the most common symptoms of a missing or neglected data model. The diagnosis is clear: your problem isn&#8217;t the BI tool. You have to open the hood and look at what&#8217;s underneath it, along with the design philosophy driving it.</p>
+
+
+
+<h2 class="wp-block-heading">What Causes Dashboard sprawl? The root cause: dashboard-driven design</h2>
+
+
+
+<p class="wp-block-paragraph">Xebia’s whitepaper on <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" data-type="link" data-id="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/">Evolving Data Modelling for AI</a> identifies the underlying pitfall directly: <strong>dashboard-driven design</strong>. In this mode, the data team&#8217;s workflow is driven by requests from stakeholders to build specific reports, rather than by good architecture or value-driven choices. Each request is fulfilled in isolation, with logic built fresh inside the BI tool.</p>
+
+
+
+<p class="wp-block-paragraph">The result is a vicious cycle:</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Reusability collapses:</strong> every dashboard becomes its own mini-model, and it is therefore harder to re-use logic.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Duplication compounds: </strong>the lack of a proper base model forces employees to build a new model from scratch inside the BI tool every single time.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Visibility vanishes:</strong> different teams compute the same metrics in different ways, and nobody has a view across the organization.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Fragility grows</strong>: as the number of dashboards keeps rising, sometimes they can go well into the hundreds, the system becomes very fragile to change, because the focus is on small details rather than the big picture.</li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Trust falls:</strong> as dashboards multiply, maintenance cost climbs, while trust in data, and decision speed, fall. Think of it as an inversely proportionate relationship: the more dashboards, the less confidence. That&#8217;s the paradox of sprawl.</li>
+</ul>
+
+
+
+
+
+<h2 class="wp-block-heading">Why do users stop trusting their BI dashboards?</h2>
+
+
+
+<p class="wp-block-paragraph">Users stop trusting their BI when the same question gets different answers. Under dashboard-driven design, different teams compute the same metrics in different ways and every dashboard rebuilds its own logic, so numbers contradict each other and nobody has a view across the organization. Our whitepaper illustrates the pattern as a trust curve: as dashboards multiply, maintenance cost climbs while trust in data and decision speed fall. The curve is an illustration, not based on hard data.</p>
+
+
+
+<h2 class="wp-block-heading">Why building logic in the BI tool makes it worse</h2>
+
+
+
+<p class="wp-block-paragraph">BI tools have evolved to provide modeling capabilities, like quickly creating table joins, aggregating data from multiple sources. That&#8217;s practical, but unfortunately that is also where the trap lies. This flexibility encourages complex logic to be built directly inside the BI tool, miles away from a well-governed data platform. Some people even question the need for data modeling in a centralized warehouse when they have DAX.</p>
+
+
+
+<p class="wp-block-paragraph">But the logic lives in the wrong layer, and that becomes painfully clear when you migrate to a new BI tool. Modeling built inside the old tool cannot be easily transferred, creating hidden costs when migrating projects.</p>
+
+
+
+<h2 class="wp-block-heading">How a star schema in the warehouse reduces dashboard sprawl</h2>
+
+
+
+<p class="wp-block-paragraph">Our recommendation is structural: do most of the data model, especially business logic and the creation of reporting tables, directly within the data warehouse. The BI tool should only be reserved for simple operations. This makes the whole system more robust against changes, and a common data model ensures a single source of truth across projects, since the logic is established from the beginning.</p>
+
+
+
+<p class="wp-block-paragraph">The data model must also be designed for its consumption layer. Different BI platforms have different performance characteristics. Microsoft Power BI, for instance, performs best with star schemas, where a central fact table connects to surrounding dimension tables. Other tools might be optimized for wide, flat tables (sometimes called “One Big Table”). If your data model doesn&#8217;t account for how the data will be consumed and by whom, you force the BI tool to compensate at query time, adding latency that end-users feel every day.</p>
+
+
+
+<p class="wp-block-paragraph">How the star schema reduces sprawl in practice:&nbsp;</p>
+
+
+
+<ul class="wp-block-list">
+<li><strong>A single conformed model with many reports: </strong>a shared star schema means new dashboards reuse existing facts and dimensions rather than rebuilding logic, so fewer dashboards are needed to answer the same set of questions. </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Lower maintenance costs: </strong>logic is defined once, centrally, so fixes and changes reach every consumer instead of being chased across hundreds of dashboards. </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Faster decisions: </strong>without data modeling you get conflicting dashboards and slow, debate-driven decisions. With it you get consistent metrics everywhere and trusted, faster decisions. </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Better performance:</strong> performing aggregations and calculations outside the BI tool, plus by loading pre-summarized data, dashboard load time are drastically reduced.  </li>
+</ul>
+
+
+
+<ul class="wp-block-list">
+<li><strong>AI-ready reporting: </strong>the new wave of &#8220;chat with your data&#8221; assistants (text2SQL) only works as well as the semantic layer underneath it. A centralized model with clear naming and well-defined metrics is the prerequisite for AI to add value to the analytics layer rather than dilute it. </li>
+</ul>
+
+
+<div>
+  <p>Perhaps the most effective technique to improve performance is to load pre-summarized data.</p>
+  <p>Jeziel Mateus de Abreu</p>
+  <p>Analytics Engineer at Xebia Data</p>
+</div>
+
+
+<p class="wp-block-paragraph">A clear data model helps define valuable business metrics and determine which dashboards deliver relevant insights. Working with fewer dashboards also results in lower compute and faster load times, which is the path out of sprawl.</p>
+
+
+
+<h2 class="wp-block-heading">Why a data catalog alone won’t fix it</h2>
+
+
+
+<p class="wp-block-paragraph">It is tempting to buy catalog software to resolve conflicting numbers. The whitepaper warns that this is a common mistake when done in a rush: the tool will not make the discrepancies disappear, and using a catalog before conceptual data modeling can lead to inaccurate information and further miscommunication. The sequence it recommends is to align stakeholders on definitions first (ontology and taxonomy) and then store the data in a catalog.</p>
+
+
+
+<h2 class="wp-block-heading">Dashboard sprawl and AI-ready reporting</h2>
+
+
+
+<p class="wp-block-paragraph">The new wave of &#8220;chat with your data&#8221; assistants (text2SQL) only works as well as the semantic layer underneath it, meaning clear naming and well-defined metrics. When a business user can’t read SQL, the model is the last line of defense against a wrong answer. If it has inherited inconsistencies and contradictions, wrong answers will abound.</p>
+
+
+
+<p class="wp-block-paragraph">In Joe Reis’s 2026 State of Data Engineering survey, 82% of practitioners use AI tools daily for data work, but only 11% say their data modeling is going well. Centralizing the model in the warehouse is the prerequisite for AI to add value to the analytics layer rather than dilute it.</p>
+
+
+
+<h2 class="wp-block-heading">What next? Data Modeling Whitepaper</h2>
+
+
+
+<p class="wp-block-paragraph">If this post reminds you of issues in your organization read Xebia&#8217;s whitepaper on <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" data-type="link" data-id="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/">Evolving Data Modelling for AI</a>. It shows how to move business logic into the warehouse, model for your consumption layer, and consolidate your dashboard estate around a shared semantic foundation.</p>
+
+
+
+<p class="wp-block-paragraph">At Xebia, our <a href="https://xebia.com/cloud-data-modernization/analytics-engineering/" data-type="link" data-id="https://xebia.com/cloud-data-modernization/analytics-engineering/">analytics engineers</a> help organizations build exactly that foundation: documented, governed star-schema models with clear naming, well-defined metrics, and a single source of truth, optimized for the BI tools and AI assistants that consume them.<br></p></article>
+
+
+
+
+<article>
+  <h2 class="wp-block-heading">Frequently asked questions</h2>
+
+
+
+<h3 class="wp-block-heading">1. Why do users stop trusting their BI dashboards?</h3>
+
+
+
+<p class="wp-block-paragraph">Users stop trusting their BI when the same question gets different answers. Under dashboard-driven design, different teams compute the same metrics in different ways, so numbers contradict each other and nobody has a view across the organization. The <a href="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/" data-type="link" data-id="https://xebia.com/cloud-data-modernization/evolving-data-modeling-for-ai/">whitepaper</a> illustrates this as a trust curve (an illustration, not based on hard data): as dashboards multiply, trust and decision speed fall.</p>
+
+
+
+<h3 class="wp-block-heading">3. What is dashboard-driven design, and why is it a problem?</h3>
+
+
+
+<p class="wp-block-paragraph">Dashboard-driven design is a working mode in which the data team&#8217;s workflow is driven by stakeholder requests to build specific reports, rather than by good architecture or value-driven choices. This approach because problematic in the long as it minimizes reusability and versatility, making the system very fragile to change (the focus lands on small details rather than the big picture), and pushes business logic into the BI tool instead of a governed platform.</p>
+
+
+
+<h3 class="wp-block-heading">4. Why is building logic inside the BI tool a bad idea?</h3>
+
+
+
+<p class="wp-block-paragraph">BI tools can create joins and aggregate data quickly, which is practical, but when complex logic lives there, it sits away from a well-governed data platform. Every new dashboard rebuilds the model from scratch, different teams compute metrics differently, and when you migrate to a new BI tool, the modeling can&#8217;t be easily transferred, creating hidden costs.</p>
+
+
+
+<h3 class="wp-block-heading">5. Should  we abandon our BI tool?</h3>
+
+
+
+<p class="wp-block-paragraph">No. The recommendation is to rebalance: do most of the data model, especially business logic and reporting tables in the data warehouse, and keep only simple operations in the BI tool. The BI tool remains the consumption layer; it just stops being the place where the model is invented. </p>
+
+
+
+<h3 class="wp-block-heading">6. How do AI assistants like &#8220;chat with your data&#8221; fit in?</h3>
+
+
+
+<p class="wp-block-paragraph">They only work as well as the semantic layer underneath them. When a business user can&#8217;t read SQL, the model is the last line of defense against a wrong answer. If it has inherited inconsistencies and contradictions, wrong answers will abound, which is why centralizing the model in the warehouse with clear naming and well-defined metrics is a prerequisite for AI to add value rather than dilute it.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

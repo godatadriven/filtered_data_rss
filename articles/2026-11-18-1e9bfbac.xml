@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Your Own Context and When to Share It</title>
+      <link>https://xebia.com/blog/your-own-context-and-when-to-share-it/</link>
+      <guid>https://xebia.com/?p=169570</guid>
+      <pubDate>Wed, 18 Nov 2026 07:05:00 +0000</pubDate>
+      <dc:creator>Roel Bertens</dc:creator>
+      <description>&lt;p&gt;Your notes are now context for your AI tools. What to keep personal, and how to tell which parts are worth sharing with your team.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<div>
+  <h1>Your Own Context and When to Share It</h1>
+  <p>Part 2 of Knowledge Up, Context Down, about personal knowledge. Keeping your own context small, and sharing what&#8217;s useful.</p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph"><strong>New to this series?</strong> Start with the <a href="https://xebia.com/blog/knowledge-up-context-down/">overview</a>. Previous: <a href="https://xebia.com/blog/fast-with-ai-lost-without-context/">part 1</a>. Next: <a href="https://xebia.com/blog/record-decisions-and-their-reasons-as-you-go/">part 3</a>.</p>
+
+
+
+<h2 class="wp-block-heading">The personal level</h2>
+
+
+
+
+<p class="wp-block-paragraph">Much of what my team shares today started as someone&#8217;s personal setup: a skill, a prompt, a way of working with an agent. But not every personal setup is worth sharing.</p>
+
+
+
+
+<p class="wp-block-paragraph">Personal knowledge management used to mean notes for yourself: research, ideas, how you like to work, in tools like Obsidian or Notion, built for you to search.</p>
+
+
+
+
+<p class="wp-block-paragraph">That has changed. Your notes are now also input for your AI tools. Sébastien Dubois calls this personal context management: making your knowledge as easy for an AI to use as it is for you (<a href="https://concepts.dsebastien.net/concept/personal-context-management/" rel="nofollow noopener" target="_blank">Dubois</a>).</p>
+
+
+
+
+<p class="wp-block-paragraph">The question for this part: what should you keep at the personal level, and what should you not?</p>
+
+
+
+
+<h2 class="wp-block-heading">What belongs in your personal context</h2>
+
+
+
+
+<ul class="wp-block-list">
+<li><strong>Your role and how you work:</strong> preferences, style, tools.</li>
+<li><strong>What you&#8217;re learning:</strong> research, reading notes, early ideas.</li>
+<li><strong>Your own routines:</strong> how you prepare a meeting or review code.</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">This knowledge doesn&#8217;t need to be correct for anyone else. It only needs to be useful to you.</p>
+
+
+
+
+<h2 class="wp-block-heading">Your AI learns your version</h2>
+
+
+
+
+<p class="wp-block-paragraph">The more your AI tools learn about you, the more they reflect your view: your terms, shortcuts and opinions. That works for your own tasks. It becomes a problem when the same assistant answers questions about how the team or organization works.</p>
+
+
+
+
+<p class="wp-block-paragraph">So I keep two things apart:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li><strong>Personal context:</strong> how I work.</li>
+<li><strong>Shared context:</strong> how we work. That belongs at team or organization level.</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph">Mixing personal preferences with organizational policy is an easy mistake to make in shared AI memory. The memory can&#8217;t tell the two apart, so one person&#8217;s habit can end up as &#8220;how we do it here&#8221;.</p>
+
+
+
+
+<h2 class="wp-block-heading">Where shared knowledge starts</h2>
+
+
+
+
+<p class="wp-block-paragraph">A lot of shared knowledge starts at this level. Someone solves a tricky problem, writes it down for themselves, and only later shares it. The question is not whether to share your notes, but which parts are worth sharing.</p>
+
+
+
+
+<p class="wp-block-paragraph">In my own work I try to keep this level small. A skill or setup that only I use is one my teammates can&#8217;t benefit from. So things can start out personal, but if they turn out to be useful, I try to share them quickly. Sharing doesn&#8217;t mean pushing it on the team: I propose it, and the team decides whether to adopt it. Every team has its own appetite for trying new things, so what&#8217;s quickly adopted in one team may take longer in another.</p>
+
+
+
+
+<h2 class="wp-block-heading">A simple setup</h2>
+
+
+
+
+<ol class="wp-block-list">
+<li><strong>One profile file</strong> that your AI tools read first: your role, current priorities, how you want answers. Keep it short.</li>
+<li><strong>One place to capture notes</strong>, not several.</li>
+<li><strong>A short, regular review.</strong> Remove what&#8217;s outdated, and note what could be useful to others.</li>
+</ol>
+
+
+
+
+<p class="wp-block-paragraph">What you note as useful to others is what you propose to your team. <a href="https://xebia.com/blog/when-knowledge-moves-up-down-or-out/">Part 6 – The flow</a> covers how the team decides.</p>
+
+
+
+
+<h2 class="wp-block-heading">A more advanced setup</h2>
+
+
+
+
+<p class="wp-block-paragraph">Many of my colleagues go further and build what is often called a second brain. They feed in their notes, meetings and documents, and let AI turn them into a private, curated knowledge base, for example as markdown files their AI tools can read.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="A second brain as personal context: notes, meetings and documents are curated by AI into a private knowledge base. Private search is fine; check before using it in a team doc or shared assistant." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/your-own-context-and-when-to-share-it-second-brain.png" title="managing knowledge"></p>
+
+
+
+
+<p class="wp-block-paragraph">If you&#8217;re ready for that, three things I&#8217;d keep in mind:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li><strong>Watch where you use it.</strong> For private search, feeding in your notes and meetings is fine. The risk is using it elsewhere: an answer based on your notes can end up in a team document or a shared assistant as if it were agreed knowledge.</li>
+<li><strong>Check what you rely on.</strong> It&#8217;s for your own use, so it doesn&#8217;t need to be perfect. But check the AI&#8217;s summary before you base a decision on it.</li>
+<li><strong>Clean up regularly.</strong> More input means more outdated notes. The regular review matters even more here.</li>
+</ul>
+
+
+
+
+<h2 class="wp-block-heading">Open questions</h2>
+
+
+
+
+<ul class="wp-block-list">
+<li>Your AI memory may hold the reasons behind decisions your team depends on. Which parts should colleagues be able to see, and who decides?</li>
+<li>Every AI tool reads your profile file first, so an outdated profile affects every answer without you noticing. What keeps it current when you skip the review?</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph"><strong>For leaders:</strong> personal setups are where new practices start. Make it easy and normal for people to propose them to their team.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>For developers:</strong> keep your profile file in version control, and share the parts that work with your team.</p>
+
+
+
+
+<p class="wp-block-paragraph"><strong>Further reading for developers:</strong></p>
+
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://concepts.dsebastien.net/concept/personal-context-management/" rel="nofollow noopener" target="_blank">Dubois, Personal Context Management</a>: a short description of the personal level and what belongs in it.</li>
+<li><a href="https://github.com/microsoft/apm" rel="nofollow noopener" target="_blank">APM</a>: installs the same skills across agent tools, so a personal setup is easy to share with the team.</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph"><strong>Next, part 3:</strong> <a href="https://xebia.com/blog/record-decisions-and-their-reasons-as-you-go/">Record Decisions and Their Reasons as You Go</a></p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

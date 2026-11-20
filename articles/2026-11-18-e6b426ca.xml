@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Knowledge Up, Context Down</title>
+      <link>https://xebia.com/blog/knowledge-up-context-down/</link>
+      <guid>https://xebia.com/?p=169539</guid>
+      <pubDate>Wed, 18 Nov 2026 07:07:00 +0000</pubDate>
+      <dc:creator>Roel Bertens</dc:creator>
+      <description>&lt;p&gt;AI tools work better with the right context. This series covers four levels of knowledge, and when knowledge should move up, flow down or be removed.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<div>
+  <h1>Knowledge Up, Context Down</h1>
+  <p>A series on managing knowledge when working with AI.</p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph">When I work with AI tools, the quality of the result depends less on the model and more on the context it gets: which decisions were made, why, and what applies to this project, this team and this organization. Most AI tools now have some form of memory, but they don&#8217;t decide what is correct, who owns it, or when it is outdated.</p>
+
+
+
+<p class="wp-block-paragraph">This series is about who decides that. Knowledge exists at four levels. What I find missing in most writing is how knowledge should move between those levels.</p>
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Four levels from personal to organization. Context flows down, knowledge moves up when others need it." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/knowledge-up-context-down-knowledge-up-context-down.png" title="managing knowledge"></p>
+
+
+
+<p class="wp-block-paragraph">Context defined at a higher level applies to everything below it. Knowledge from a lower level moves up when there are clear signals that others need it.</p>
+
+
+
+<h2 class="wp-block-heading">Four levels of knowledge</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Personal:</strong> notes, preferences and drafts
+<ul class="wp-block-list">
+<li>Owner: you</li>
+
+
+
+<li>Reliability: low, only checked by you</li>
+
+
+
+<li>AI uses it as: personal memory, instructions</li>
+</ul>
+</li>
+
+
+
+<li><strong>Project:</strong> goals, decisions and their reasons, status
+<ul class="wp-block-list">
+<li>Owner: the project lead</li>
+
+
+
+<li>Reliability: medium, agreed in the project but may still change</li>
+
+
+
+<li>AI uses it as: project context, a decision log</li>
+</ul>
+</li>
+
+
+
+<li><strong>Team:</strong> standards, processes and good examples
+<ul class="wp-block-list">
+<li>Owner: a knowledge steward</li>
+
+
+
+<li>Reliability: medium-high, reviewed by the team</li>
+
+
+
+<li>AI uses it as: shared memory, team skills</li>
+</ul>
+</li>
+
+
+
+<li><strong>Organization:</strong> vocabulary, policies and active decisions
+<ul class="wp-block-list">
+<li>Owner: a named owner</li>
+
+
+
+<li>Reliability: high, curated and maintained for everyone</li>
+
+
+
+<li>AI uses it as: shared base context, loaded into every agent that needs it</li>
+</ul>
+</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Each level needs different tools and a different owner. An easy mistake is mixing them. One example: decisions the AI made stay in a personal chat, instead of being recorded for the project. Another: connecting the AI to all of Confluence as if it were curated organizational knowledge. Old and new pages then contradict each other, and the AI can&#8217;t tell which one is current.</p>
+
+
+
+<h2 class="wp-block-heading">What this series adds</h2>
+
+
+
+<p class="wp-block-paragraph">There is good existing work on these levels. Some authors describe knowledge moving upward, from personal notes to a company standard (<a href="https://sprocket365.com/blog/the-four-layers-of-knowledge" rel="nofollow noopener" target="_blank">Sprocket365</a>, <a href="https://tessl.io/blog/one-brain-means-owning-your-organizational-memory" rel="nofollow noopener" target="_blank">Tessl</a>). Others argue the organization should define its context first, so lower levels can build on it (<a href="https://buttondown.com/jsukarangsan/archive/every-vendor-is-now-selling-you-a-container-for/" rel="nofollow noopener" target="_blank">Summer Friday</a>, <a href="https://concepts.dsebastien.net/concept/enterprise-context-management/" rel="nofollow noopener" target="_blank">Dubois</a>). I think both are right, but neither gives practical guidance for both directions.</p>
+
+
+
+<p class="wp-block-paragraph">This series tries to fill that gap with simple guidance that doesn&#8217;t depend on a specific tool: when knowledge moves up, how context is passed down, and when to remove it.</p>
+
+
+
+<p class="wp-block-paragraph">Where I mention tools, they&#8217;re the ones my team uses: the <a href="https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing" rel="nofollow noopener" target="_blank">Open Knowledge Format</a>, <a href="https://github.com/JasperHG90/kmctl" rel="nofollow noopener" target="_blank">kmctl</a> and <a href="https://github.com/microsoft/apm" rel="nofollow noopener" target="_blank">APM</a>, among others. They are one worked example of how the ideas can be applied, not a requirement. If your team doesn&#8217;t work in git, the same ideas work in a curated Confluence or SharePoint space with a clear owner (<a href="https://xebia.com/blog/one-base-context-for-every-team-and-agent/">Part 5 – Organization</a>).</p>
+
+
+
+<h2 class="wp-block-heading">The series</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>Part 1 – The problem:</strong> <a href="https://xebia.com/blog/fast-with-ai-lost-without-context/">Fast With AI, Lost Without Context</a><br>Fast results with AI, then losing track of decisions.</li>
+
+
+
+<li><strong>Part 2 – Personal:</strong> <a href="https://xebia.com/blog/your-own-context-and-when-to-share-it/">Your Own Context and When to Share It</a><br>Keeping your own context small, and sharing what&#8217;s useful.</li>
+
+
+
+<li><strong>Part 3 – Project:</strong> <a href="https://xebia.com/blog/record-decisions-and-their-reasons-as-you-go/">Record Decisions and Their Reasons as You Go</a><br>Recording decisions and their reasons while you work.</li>
+
+
+
+<li><strong>Part 4 – Team:</strong> <a href="https://xebia.com/blog/a-shared-way-of-working-that-everyone-can-check/">A Shared Way of Working That Everyone Can Check</a><br>Shared memory that people can inspect and correct.</li>
+
+
+
+<li><strong>Part 5 – Organization:</strong> <a href="https://xebia.com/blog/one-base-context-for-every-team-and-agent/">One Base Context for Every Team and Agent</a><br>The base context every person and agent starts from.</li>
+
+
+
+<li><strong>Part 6 – The flow:</strong> <a href="https://xebia.com/blog/when-knowledge-moves-up-down-or-out/">When Knowledge Moves Up, Down or Out</a><br>When knowledge moves up, how context flows down, what to remove, and who reviews.</li>
+
+
+
+<li><strong>Part 7 – Putting it together:</strong> <a href="https://xebia.com/blog/knowledge-up-context-down-where-to-start/">Where to Start With Knowledge for AI</a><br>A self-check, a minimal setup per level, and a look ahead.</li>
+</ul>
+
+
+
+<h2 class="wp-block-heading">Where to start</h2>
+
+
+
+<ul class="wp-block-list">
+<li><strong>If you&#8217;re a developer working with AI coding tools</strong>
+<ul class="wp-block-list">
+<li>Start with <a href="https://xebia.com/blog/record-decisions-and-their-reasons-as-you-go/">Part 3</a>: how to record decisions while you work</li>
+
+
+
+<li>Then read <a href="https://xebia.com/blog/when-knowledge-moves-up-down-or-out/">Part 6</a>: when to share what you learned with your team</li>
+</ul>
+</li>
+
+
+
+<li><strong>If you lead a team</strong>
+<ul class="wp-block-list">
+<li>Start with <a href="https://xebia.com/blog/a-shared-way-of-working-that-everyone-can-check/">Part 4</a>: shared team knowledge</li>
+
+
+
+<li>Then read <a href="https://xebia.com/blog/when-knowledge-moves-up-down-or-out/">Part 6</a>: who decides what moves up, without one reviewer becoming a bottleneck</li>
+</ul>
+</li>
+
+
+
+<li><strong>If you&#8217;re responsible for AI in your organization</strong>
+<ul class="wp-block-list">
+<li>Start with <a href="https://xebia.com/blog/fast-with-ai-lost-without-context/">Part 1</a>: why AI makes knowledge management more urgent</li>
+
+
+
+<li>Then read <a href="https://xebia.com/blog/one-base-context-for-every-team-and-agent/">Part 5</a>: what to curate centrally, and <a href="https://xebia.com/blog/knowledge-up-context-down-where-to-start/">Part 7</a>: where to start as an organization</li>
+</ul>
+</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Each part can be read on its own.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>

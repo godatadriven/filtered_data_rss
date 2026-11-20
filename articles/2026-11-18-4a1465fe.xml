@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Fast With AI, Lost Without Context</title>
+      <link>https://xebia.com/blog/fast-with-ai-lost-without-context/</link>
+      <guid>https://xebia.com/?p=169525</guid>
+      <pubDate>Wed, 18 Nov 2026 07:06:00 +0000</pubDate>
+      <dc:creator>Roel Bertens</dc:creator>
+      <description>&lt;p&gt;AI makes you fast, but it doesn&apos;t keep track of why. Without recorded decisions and context, you get stuck or lost.&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<div>
+  <h1>Fast With AI, Lost Without Context</h1>
+  <p>Part 1 of Knowledge Up, Context Down. Fast results with AI, then losing track of decisions.</p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph"><strong>New to this series?</strong> Start with the <a href="https://xebia.com/blog/knowledge-up-context-down/">overview</a>. Next: <a href="https://xebia.com/blog/your-own-context-and-when-to-share-it/">part 2</a>.</p>
+
+
+
+
+<p class="wp-block-paragraph">I recently built a proof of concept with AI tools. I had something running very fast. Code, documentation and even decisions were generated quickly, and the first results looked good.</p>
+
+
+
+
+<p class="wp-block-paragraph">Then it slowed down. I had to make decisions, and they became harder because I had given the AI a lot of freedom at the start. Because of the speed, I didn&#8217;t fully understand the setup or the choices behind it. I kept coming back to the same questions. What assumptions were behind the AI&#8217;s suggestions? Were they mine, or based on research the AI did?</p>
+
+
+
+
+<p class="wp-block-paragraph">That experience is the reason for this series. The question I want to answer: how do you manage knowledge so that working with AI stays fast, and you still know which choices were yours?</p>
+
+
+
+
+<h2 class="wp-block-heading">Speed without context doesn&#8217;t last</h2>
+
+
+
+
+<p class="wp-block-paragraph">Looking back, the problem was not the output. AI tools are good at producing output, but not at keeping track of why. If nobody records decisions and their reasons, two things can happen. You get stuck, because you can&#8217;t tell which earlier choices are safe to change. Or you get lost, because the AI keeps building on assumptions nobody confirmed. In my proof of concept, I ran into both.</p>
+
+
+
+
+<p class="wp-block-paragraph">This is not specific to coding. NotCo, a food company, used an AI system to propose plant-based recipes. One early proposal contained dill, and the milk came out green. The system had a lot of data on ingredients, but not what any chef could have told it: dill turns food green, and nobody wants green milk. NotCo fixed this with a feedback loop: chefs made and judged the recipes, and their judgments went back into the system (<a href="https://arxiv.org/html/2606.29227" rel="nofollow noopener" target="_blank">Chatterji, Rock &amp; Talamàs, 2026</a>).</p>
+
+
+
+
+<p class="wp-block-paragraph">The point is the same as in my proof of concept: the model was capable, but the context was missing.</p>
+
+
+
+
+<h2 class="wp-block-heading">The pitfall: letting the AI decide</h2>
+
+
+
+
+<p class="wp-block-paragraph">In my proof of concept, I didn&#8217;t skip planning and deciding, but I did too little of it. That is the tricky part. The AI just builds with whatever you give it, and it won&#8217;t tell you that more planning is needed. Because it can write a plan and make choices itself, it&#8217;s tempting to leave more and more to it. But the AI doesn&#8217;t know what you want unless you tell it. Where you leave a gap, it fills it with a plausible default, and it does that quietly and very convincingly.</p>
+
+
+
+<p class="wp-block-paragraph">AI is good at proposing options and pointing out trade-offs. Small choices that are easy to undo can be left to it. The choices that shape what you build, and the reasons behind them, should stay with you. Otherwise you get something that works, but not necessarily what you needed.</p>
+
+
+
+
+<p class="wp-block-paragraph">An obvious fix is to ask the AI to collect the context it needs first. That helps a bit: it will ask questions. But it only asks about gaps it can see. It doesn&#8217;t know about the agreement your team made last month, or the constraint only you know about. The AI doesn&#8217;t know what it doesn&#8217;t know. That is why the rest of this series is about writing context down, so it&#8217;s there before anyone has to ask.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Asking the AI only covers the gaps it can see. Gaps it can&amp;apos;t see are only covered by written-down context." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/11/fast-with-ai-lost-without-context-gaps-the-ai-can-see.png" title="managing knowledge"></p>
+
+
+
+
+<h2 class="wp-block-heading">This is not a new problem</h2>
+
+
+
+
+<p class="wp-block-paragraph">Knowledge management research described this long before LLMs. In 1994, <a href="https://doi.org/10.1287/orsc.5.1.14" rel="nofollow noopener" target="_blank">Ikujiro Nonaka</a> described how knowledge moves from individuals to groups to the organization, by making personal know-how explicit and sharing it. <a href="https://arxiv.org/html/2606.29227" rel="nofollow noopener" target="_blank">Chatterji, Rock and Talamàs</a> recently revisited his work for AI. Their conclusion: AI adds knowledge that is hard to explain but easy to copy, and it only becomes useful organizational knowledge once it is connected to the organization&#8217;s own context.</p>
+
+
+
+
+<p class="wp-block-paragraph">What has changed is the speed. AI tools let you produce in a day what used to take weeks. That includes decisions nobody wrote down, or even had time to think about.</p>
+
+
+
+
+<h2 class="wp-block-heading">Memory features don&#8217;t solve it by themselves</h2>
+
+
+
+
+<p class="wp-block-paragraph">Most AI tools now offer some form of memory: assistants that remember your preferences, team agents that keep feedback, organizational context stores. These are useful, but they store whatever ends up in them. They don&#8217;t decide what is correct, who owns it, or when it is outdated. And if everyone builds their own AI memory, you end up with many slightly different versions of how the organization works.</p>
+
+
+
+
+<h2 class="wp-block-heading">Four levels</h2>
+
+
+
+
+<p class="wp-block-paragraph">As described in the <a href="https://xebia.com/blog/knowledge-up-context-down/">series overview</a>, I split knowledge into four levels: personal, project, team and organization, each with its own owner and tools.</p>
+
+
+
+
+<p class="wp-block-paragraph">The next parts cover each level. <a href="https://xebia.com/blog/when-knowledge-moves-up-down-or-out/">Part 6 – The flow</a> covers what I think is missing in most writing on this topic: clear guidance on when knowledge should move from one level to another.</p>
+
+
+
+
+<h2 class="wp-block-heading">Three questions to start with</h2>
+
+
+
+
+<p class="wp-block-paragraph">Before you add an AI memory tool to your workflow, check:</p>
+
+
+
+
+<ol class="wp-block-list">
+<li><strong>Which level is it for?</strong> Personal memory and team memory need different owners.</li>
+<li><strong>Who decides what gets stored?</strong> If it&#8217;s the AI, how do you find and fix a wrong entry?</li>
+<li><strong>Can you trace where a decision came from?</strong> If not, you will likely run into the same problem I had.</li>
+</ol>
+
+
+
+
+<h2 class="wp-block-heading">Open questions</h2>
+
+
+
+
+<ul class="wp-block-list">
+<li>Which decisions should an AI read at the start of every session, and which only when asked?</li>
+<li>How should an AI tool mark the decisions it made on its own assumptions, so you can find them later?</li>
+<li>When does informal knowledge sharing stop working: at a certain team size, or as soon as agents join?</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph"><strong>For leaders:</strong> AI makes your teams faster, which makes recorded context more important, not less. Ask how your teams keep track of the decisions AI helps them make.</p>
+
+
+
+
+<p class="wp-block-paragraph"><strong>For developers:</strong> next time you accept an AI-generated change, write down why, and whether you or the AI made the call.</p>
+
+
+
+
+<p class="wp-block-paragraph"><strong>Further reading for leaders:</strong></p>
+
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://doi.org/10.1287/orsc.5.1.14" rel="nofollow noopener" target="_blank">Nonaka (1994), A Dynamic Theory of Organizational Knowledge Creation</a>: the classic paper on how personal knowledge becomes organizational knowledge.</li>
+<li><a href="https://www.gartner.com/en/newsroom/press-releases/2026-04-16-gartner-says-organizations-with-successful-ai-initiatives-invest-up-to-four-times-more-in-data-and-analytics-foundations" rel="nofollow noopener" target="_blank">Gartner on AI foundations (April 2026)</a>: organizations with successful AI invest up to four times more in data foundations, and context, including metadata, is now called mission-critical for data and analytics.</li>
+</ul>
+
+
+
+
+<p class="wp-block-paragraph"><strong>Next, part 2:</strong> <a href="https://xebia.com/blog/your-own-context-and-when-to-share-it/">Your Own Context and When to Share It</a></p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
