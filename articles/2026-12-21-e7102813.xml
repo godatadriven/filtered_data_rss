@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>From fixed workflows to a flexible harness</title>
+      <link>https://xebia.com/blog/from-fixed-workflows-to-a-flexible-harness/</link>
+      <guid>https://xebia.com/?p=173359</guid>
+      <pubDate>Mon, 21 Dec 2026 09:15:00 +0000</pubDate>
+      <dc:creator>Victor de Oliveira</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>From fixed workflows to a flexible harness</h1>
+  <p></p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph"><img decoding="async" alt="A fixed workflow on the left, and on the right a harness with the model in its centre" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-banner-2.jpg" title="harness"></p>
+
+
+
+
+<p class="wp-block-paragraph">This year, the AI Engineering community put its attention on harness engineering: the so-called &#8220;everything around the model&#8221;. Popular agentic frameworks have also facilitated this by providing their own opinionated version of a harness (Deep Agents, Pydantic AI Harness, the Strands harness). And very recently, Zeng et al. (2026) showed in <a href="https://arxiv.org/abs/2612.02442" rel="nofollow noopener" target="_blank">Freehand: The Bitter Lesson Comes to Agent Harnesses</a> that a deliberately lean harness, with a system prompt of about 200 words and one single tool, can beat vendors’ harnesses such as Codex, Claude Code, Gemini CLI in all 11 settings they tested (5 benchmarks, 3 frontier models), and 45% cheaper.</p>
+
+
+
+
+<p class="wp-block-paragraph">However, in my day-to-day discussions with architects, developers and other AI engineers, the trade-offs are not clear. Neither is what actually changed when we all adopted the word.</p>
+
+
+
+
+<p class="wp-block-paragraph">In this blog post I give my perspective, and I explain why in my current project we moved from pre-defined agentic workflows to a flexible harness. Our experiments showing that for the same task, the quality went from 87% to 99%, and the cost per item went from $0.98 to $0.21.</p>
+
+
+
+
+<h2 class="wp-block-heading">Why we moved away from fixed workflows</h2>
+
+
+
+
+<h3 class="wp-block-heading">Why we started with workflows</h3>
+
+
+
+
+<p class="wp-block-paragraph">In my current project, the first model we tried was Claude 3.7 Sonnet. I remember that we had many issues: hallucinated tool calls, easy tasks that were never finished, context overflow, and so on.</p>
+
+
+
+
+<p class="wp-block-paragraph">To get around that, there were a few design patterns that made our lives easier (<a href="https://www.anthropic.com/engineering/building-effective-agents" rel="nofollow noopener" target="_blank">Building effective agents</a>, Anthropic). Those workflows were meant to improve the accuracy of our agents. They kept the context of a single agent small, they isolated single LLM calls and, in some steps, they replaced the model with plain deterministic code.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="A fixed workflow. The user asks an orchestrator, which picks one of two paths. Path A, the full report: three input workflows, a gate, then six fixed steps that share one state. Path B, the quick answer: one input workflow, then three fixed steps." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-fixed-workflow.png" title="harness"> <em>Figure 1. A simplified version of how we designed our workflows. Every request took one of two fixed roads.</em></p>
+
+
+
+
+<p class="wp-block-paragraph">Those workflows were carefully built together with domain experts to reflect their internal processes. As models got better, we could also choose the right model for each node: a stronger one for some steps, a cheaper and faster one for others.</p>
+
+
+
+
+<h3 class="wp-block-heading">Where it started to hurt</h3>
+
+
+
+
+<p class="wp-block-paragraph">As the business case evolved, we had to either change something inside a workflow or create a new workflow. We lost speed, and the friction with stakeholders started to grow. And we saw a pattern on the user side too: most of our users wanted to explore more than the capabilities we had built could show them. They asked for other outputs too (Word, Excel, PowerPoint, even videos!) and for other research paths. <strong>In short: our users had open-ended questions, and our agents had fixed roads.</strong></p>
+
+
+
+
+<p class="wp-block-paragraph">On top of new features, we needed to maintain the code we had implemented and change the architecture so that it could fit the patterns we saw in the use case. For instance, we noticed that some research tasks were repeating with minor differences. So we had to balance two things: shipping new features and rethinking our architecture.</p>
+
+
+
+
+<h3 class="wp-block-heading">What changed</h3>
+
+
+
+
+<p class="wp-block-paragraph">At the same time, models reasoning got to a point where the community noticed some constraints were not necessary anymore. The models could write code and correct themselves, handle large files, delegate to sub-agents, and they became very effective at tool calling.</p>
+
+
+
+
+<p class="wp-block-paragraph">Internally, we tested this move with a few frameworks that ship a harness with a few lines of code, and the results were surprisingly good. With a simpler architecture, we could turn our fixed workflows into skills. The behaviour of the agent got even better and, in most of the cases, cheaper.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Table: fixed workflow against harness + skills. Quality (facts that match the public source): 87% against 99%. Cost per item researched: $0.98 against $0.21. Time per request (median): 29 min against 12 min. Custom code for this use case: about 2,100 lines of Python against about 70 lines of markdown." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-results-table.png" title="harness"></p>
+
+
+
+
+<blockquote class="wp-block-quote is-layout-flow wp-block-quote-is-layout-flow">
+
+<p class="wp-block-paragraph"><img src="https://s.w.org/images/core/emoji/17.0.2/72x72/2139.png" alt="ℹ" class="wp-smiley" style="height: 1em; max-height: 1em;" /> These numbers come from one of our research workflows: 13 real production requests, 269 items researched. We ran the same requests on the harness. Where the two results disagreed, a judge that did not know which side was which checked the facts against public sources.</p>
+
+</blockquote>
+
+
+
+
+<p class="wp-block-paragraph">However, if we are moving to a more flexible harness and architecture, we need to understand its components.</p>
+
+
+
+
+<h2 class="wp-block-heading">The modern harness</h2>
+
+
+
+
+<p class="wp-block-paragraph">A definition from <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness" rel="nofollow noopener" target="_blank">LangChain</a> states: <strong>agent = model + harness</strong>. The harness is all the code, configuration and execution logic that is not the model.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Animation: the harness as one box with the model inside, between the user and the output. Then the box opens and its name goes away: around the model are context management, system prompt, sub-agents, memory, tools, skills, file system and code execution." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-harness.gif" title="harness"> <em>Figure 2. The harness as one box, then opened up.</em></p>
+
+
+
+
+<h3 class="wp-block-heading">What is new?</h3>
+
+
+
+
+<p class="wp-block-paragraph">Most of those components were there before. What the modern harness changes is that it gives more power to a central model rather than scattered agents, LLMs and tool calls in a pre-defined workflow.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Table: each part of the harness, before (pre-defined workflows) and now (a harness around one central model). Model: one LLM call or agent node per fixed step; now the central piece that decides the route. System prompt: one per LLM call; now one for the whole agent. Context management: a small hand-made context per node; now the harness trims or summarises long histories. Memory: only the shared state of one run; now notes in files that outlive a step or a session. Tools: only the calls each step needed, wired in code; now a built-in set that the model picks from. Skills: workflows built as fixed graphs; now the same workflows as markdown instructions. Code execution: we wrote the code; now the model writes it. File system: the shared state between steps; now the agent&amp;apos;s workspace. Sub-agents: a fixed fan-out in the graph; now the model decides when to start one." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-harness-parts-table.png" title="harness"></p>
+
+
+
+
+<p class="wp-block-paragraph">The off-the-shelf harnesses all come with a default set of built-in tools, file system access, an optimised system prompt, and so on. In Freehand, for instance, the conversation history is just a file. The model can open it, prune it and condense it when it decides that it is time, and no fixed rule does that for it.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="The same use case on a harness: one model in a loop that loads skills and calls tools" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-harness-with-skills.png" title="harness"> <em>Figure 3. The same use case on a harness. The workflows did not disappear, they became skills.</em></p>
+
+
+
+
+<p class="wp-block-paragraph">For us, since skills are just markdown files, they are easier to maintain, and the domain experts can change them with us when the business needs change. We then fine tune those skills, and the system prompt to keep the order of execution in the workflows. We also have a set of specialised skills for when the user asks for a specific format (Word or PowerPoint, for instance), so that users always get the agent&#8217;s research in a standard form.</p>
+
+
+
+
+<p class="wp-block-paragraph">And the code? Most of it was plumbing: checking the state, telling the user about the progress, looping and saving. The harness does that work now.</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Animation: one node of the old workflow loses its plumbing, group by group, until only the research call is left. Then the whole workflow, 2,097 lines of Python, shrinks to 67 lines of markdown." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-where-the-code-went.gif" title="harness"> <em>Figure 4. Where the code went. One node of the old workflow loses its plumbing, and the whole workflow shrinks to the size of the skill, drawn to scale.</em></p>
+
+
+
+
+<h2 class="wp-block-heading">Should you move to a more flexible harness?</h2>
+
+
+
+
+<p class="wp-block-paragraph">A change like this comes with a trade-off. There is no free lunch, right? Before you move to a more flexible harness, you need to understand if your use case asks for it.</p>
+
+
+
+
+<p class="wp-block-paragraph">For us, it did. The business first wanted a deterministic path: always the same output format, the same standards, no extra input from the user. But, as we saw, our users kept asking for more than that.</p>
+
+
+
+
+<p class="wp-block-paragraph">To be fair to our old workflows: they were not a mistake. With the models we had, they were the right call. The Freehand paper says the same thing with numbers: weaker models might require a stronger harness.</p>
+
+
+
+
+<p class="wp-block-paragraph">Your internal agent architecture should be guided by your internal evaluations. Not all use cases will require a model with a harness that involves writing code or having web search access. For use cases such as <a href="https://xebia.com/de/blog/bonbonnetje/">bonbonnetje</a>, our internal expense agent, a simple model with a few tools to integrate with our expense system is enough. Having a lean harness might be a powerful design, but it comes with extra challenges to ship it safely.</p>
+
+
+
+
+<h2 class="wp-block-heading">With great power comes great responsibility</h2>
+
+
+
+
+<p class="wp-block-paragraph">Running code, spawning sub-agents and accessing the file system can be dangerous for an unsupervised agent. The harness frameworks are a good starting point, but moving to production brings extra challenges.</p>
+
+
+
+
+<p class="wp-block-paragraph">Every new part in Figure 2 comes with its own bill:</p>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="Table: what the agent can do now, and the question it brings. Code execution: where can the agent run code safely? Tools and file system: which access can an agent have? Skills: how do you keep the results of the agent inside a topic, and how do you evaluate the content of its output? Sub-agents, and a loop with no fixed end: how do you monitor cost and stop agents from running forever, and how do you evaluate agents on a range of tasks?" src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/from-fixed-workflows-to-a-flexible-harness-questions-table.png" title="harness"></p>
+
+
+
+
+<p class="wp-block-paragraph">These questions are not theory. A few things that happened to us after the change:</p>
+
+
+
+
+<ul class="wp-block-list">
+<li>A single message made 179 model calls and cost $8. Nobody had decided that it should.</li>
+<li>A long research never reached the user: the connection closed after about six minutes of silence, while the sub-agents were still working.</li>
+<li>We took the API keys out of the agent’s environment, and its shell could still get them.</li>
+<li>The two do not find the same things. On our 13 requests, the workflow and the harness agreed on 232 items, and each one found about 37 that the other missed. Which list is the right one?</li>
+</ul>
+
+
+
+
+<h2 class="wp-block-heading">So, what really changed?</h2>
+
+
+
+
+<p class="wp-block-paragraph">The parts of the harness are not new. What is new is who decides. Before, our code decided the route. Now the model decides the route, and our code decides what the model is allowed to do. For us, that meant less code, a lower cost, and users who can ask the questions we did not plan for. But it only works with a model that you can trust to decide, and the hard work does not disappear. It moves: from building graphs to building guardrails and setting stronger and broader evaluations.</p>
+
+
+
+
+<p class="wp-block-paragraph">In the next blog post, we go through what it took for us so far, and the challenges that came with the change: a sandbox for the code, limits on access, a budget per message, and the evaluations we are still fighting with.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
