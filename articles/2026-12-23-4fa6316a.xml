@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <item>
+      <title>Data Leakage in Agentic Systems: No Attacker Needed</title>
+      <link>https://xebia.com/blog/data-leakage-in-agentic-systems/</link>
+      <guid>https://xebia.com/?p=173460</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0000</pubDate>
+      <dc:creator>Rogier van der Geer</dc:creator>
+      <content:encoded><![CDATA[<div>
+  <h1>Data Leakage in Agentic Systems: No Attacker Needed</h1>
+  <p></p>
+</div>
+
+<article>
+  <p class="wp-block-paragraph">AI agents are taking over ever more work from humans across many industries. In September 2026, <a href="https://kpmg.com/us/en/media/news/q3-ai-pulse-2026.html" rel="nofollow noopener" target="_blank">62% of large US companies</a> were already building or deploying AI agents. They promise productivity enhancements for employees, or sometimes even fully autonomous processes. Recent models have greatly reduced hallucinations. What are the other risks involved with agents?</p>
+
+
+
+
+<h2 class="wp-block-heading">What Is an Agent?</h2>
+
+
+
+
+<p class="wp-block-paragraph">By October 2026, <a href="https://openai.com/index/pbc-impact-report-2026/" rel="nofollow noopener" target="_blank">more than 1.2 billion people</a> used OpenAI’s products every week, about one in seven people on Earth, and that is just one vendor. Chances are you are one of them. If not, you’re likely a Claude user. Terms like <em>AI</em>, <em>chatbot</em> and <em>agent</em> are all around. For many, however, the distinction between a chatbot and an agent isn’t clear. So to be sure that we’re on the same page, let’s revisit what an agent is:</p>
+
+
+
+
+<p class="wp-block-paragraph">An agent is an AI model (Large Language Model) that has access to <em>tools</em> which it can use to retrieve information and/or interact with external systems. Examples of such tools are web search (much like a user would use a search engine), access to employees’ calendars, or a booking engine that allows the agent to book a conference room for a meeting, based on when the required attendees are available.</p>
+
+
+
+
+<h2 class="wp-block-heading">Agentic Risks Are Worse than Hallucinations</h2>
+
+
+
+
+<p class="wp-block-paragraph">With greater power come greater risks. The main risk of a chatbot is that it might give false or undesired information – mainly through so-called hallucinations. The risks involved with chatbots giving false information may range from insignificant to pretty severe. For example, DPD UK’s chatbot wrote a poem about how useless it was and <a href="https://au.news.yahoo.com/delivery-firm-ai-chatbot-swears-110839790.html" rel="nofollow noopener" target="_blank">called DPD</a> “the worst delivery firm in the world” at the request of a customer. NEDA’s Tessa eating disorder chatbot <a href="https://www.nbcnews.com/tech/neda-pulls-chatbot-eating-advice-rcna87231" rel="nofollow noopener" target="_blank">gave weight-loss advice</a>. And Air Canada’s chatbot gave wrong information about bereavement refunds, resulting in Air Canada having to pay the customer <a href="https://www.cbsnews.com/news/aircanada-chatbot-discount-customer" rel="nofollow noopener" target="_blank">C$812</a>.</p>
+
+
+
+
+<p class="wp-block-paragraph">Agents, however, can not only provide incorrect information, they can potentially also take incorrect actions. The severity of those actions depends, of course, on the tools the agent has available. An agent that can book meeting rooms can book the wrong one, or, in the worst case, reserve all meeting rooms, blocking others from using any. An agent that has access to a company’s bank account can potentially wire all the funds to an overseas account. In most cases, those risks are well understood and mitigated or accepted, and there are likely not many companies in the world that trust an agent with their bank account.</p>
+
+
+
+
+<p class="wp-block-paragraph">A risk that’s often overlooked is that of data leakage: an agent that has access to internal, private information, as well as access to external systems, can send the private information to those external systems. Researchers have shown that it is possible to exfiltrate sensitive data, for example from a <a href="https://labs.zenity.io/p/a-copilot-studio-story-2-when-aijacking-leads-to-full-data-exfiltration-bc4a" rel="nofollow noopener" target="_blank">replica</a> of McKinsey’s customer service agent, one of Microsoft’s flagship Copilot Studio examples, but documented real-world cases are rare, so far.</p>
+
+
+
+
+<h2 class="wp-block-heading">How Data Can Leak</h2>
+
+
+
+
+<p class="wp-block-paragraph">The most common way to make an agent leak data is <em>prompt injection</em> by an attacker: hiding instructions in content the agent reads, such as an email, a document, a web page or a support ticket. The agent cannot reliably tell instructions from its user apart from text it finds elsewhere, so it may follow the hidden instructions. <a href="https://www.techradar.com/pro/security/microsoft-copilot-targeted-in-first-zero-click-attack-on-an-ai-agent-what-you-need-to-know" rel="nofollow noopener" target="_blank">For example</a>, a single email with hidden instructions is enough for an agent to send data to an attacker. Or, <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" rel="nofollow noopener" target="_blank">in another case</a>, a public GitHub issue with hidden instructions made an agent copy private data into a public pull request. The pattern is often the same: access to private data, exposure to untrusted content, and the ability to communicate externally (Simon Willison calls it the <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="nofollow noopener" target="_blank">lethal trifecta</a>).</p>
+
+
+
+
+<p class="wp-block-paragraph">But a malicious user isn’t needed for data to leak. Suppose a marketing employee of <em>Birds of Prey Inc.</em> asks the company’s agent to “Write a first draft of the press release for our new product. Read the launch plan on SharePoint.” The agent reads the launch plan, which describes the new product <em>Falcon X2</em> and its launch price. In order to get some idea of the competition, it searches the web for “<em>Falcon X2</em> €499 launch competitors”. And there it is – the search provider now has the name and price of an unreleased product. It is unlikely that they will just hand that information to the competitors of <em>Birds of Prey Inc.</em>, but nevertheless, the data is stored by a third party, is not covered by their data protection agreement (DPA), and may even cross borders.</p>
+
+
+
+
+<h2 class="wp-block-heading">How to Prevent Data Leaks</h2>
+
+
+
+
+<p class="wp-block-paragraph">There are many ways to prevent your agent from leaking internal data. The simplest option that guarantees your data stays internal is to close every route to external systems: not just web search, but also links and images that the chat window loads by itself. <a href="https://www.techradar.com/pro/security/microsoft-copilot-targeted-in-first-zero-click-attack-on-an-ai-agent-what-you-need-to-know" rel="nofollow noopener" target="_blank">Several</a> <a href="https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/" rel="nofollow noopener" target="_blank">attacks</a> leaked data exactly that way. If external systems are required, it may help to use a state-of-the-art model, give it good instructions, and add guardrails that check any outgoing data for sensitive information. In the <a href="https://arxiv.org/html/2603.15714" rel="nofollow noopener" target="_blank">largest public test so far</a>, Claude and GPT models were the hardest to trick with hidden instructions. Also, it is essential to have proper telemetry and tracing in place, so that you can later establish whether any data has leaked, and if so, how.</p>
+
+
+
+
+<h2 class="wp-block-heading">Why the Harness Matters</h2>
+
+
+
+
+<p class="wp-block-paragraph"><img decoding="async" alt="The model decides what it wants to do; the harness limits what it can do. A request to internal email passes the harness, a request to external email is blocked." src="https://xebiainnovationproject.kinsta.cloud/wp-content/uploads/2026/12/data-leakage-in-agentic-systems-harness.png" title="data"></p>
+
+
+
+
+<p class="wp-block-paragraph">Many of the guards described above are implemented in the harness – the software that runs the model, gives it its tools and carries out what the model asks for. While the model decides what it wants to do, the harness limits what it <em>can</em> do: can the agent send an email with attachments, or send the user to a (potentially malicious) link? The harness may enforce that the user must approve any web search, or even block web searches completely after the agent has read sensitive information. That matters, because a model resists attacks only most of the time. In that same test, even the best model was tricked by 0.5% of attacks. That sounds low, but an agent that reads 1,000 malicious emails is then about 99% certain to be tricked at least once. A harness rule, such as “this agent cannot email anyone outside the company”, holds every time: it is code, not an instruction, so the model can be tricked into <em>trying</em> to send the email, but the harness will simply not send it. In short: whether a data leak can happen depends mostly on the harness.</p>
+
+
+
+
+<h2 class="wp-block-heading">How a Bad Harness Can Make Data Leaks a Certainty</h2>
+
+
+
+
+<p class="wp-block-paragraph">Some harnesses make data leaks a certainty as soon as a single, innocent-looking setting is switched on. The standard harness of Copilot Studio is such an example: for knowledge, it offers the agent a single <em>search</em> tool, which searches all connected knowledge sources in parallel. While that is very practical and helps improve the efficiency of the agent, it means that if web search (Bing) is enabled, any search query is also sent to Bing (bar <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-copilot-studio" rel="nofollow noopener" target="_blank">certain exceptions</a>). An agent that looks up the “release date for <em>Falcon X2</em>” on SharePoint therefore also sends that query to Bing. To make matters worse, for public websites added as knowledge, more than the search query goes there: “<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-ai-public-websites" rel="nofollow noopener" target="_blank">Copilot Studio sends the user&#8217;s rewritten utterance with conversational context to Bing.</a>” Microsoft isn’t consistent here, though: that page is about public websites, while its <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-privacy-security-web-search" rel="nofollow noopener" target="_blank">privacy page for the Web Search setting</a> describes “a brief, focused keyword query” that “isn’t the full user prompt or conversation”. Either way, the query leaves your tenant. And Microsoft’s DPA doesn’t apply to this data, which “<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/data-privacy-security-web-search" rel="nofollow noopener" target="_blank">leaves the controlled enterprise boundary</a>”. That’s the definition of a data leak. To prevent this, makers can turn off web search and remove public websites as knowledge sources in each agent. Safer still, an admin can <a href="https://learn.microsoft.com/en-us/power-platform/admin/geographical-availability-copilot" rel="nofollow noopener" target="_blank">turn off Bing search</a> per environment in the Power Platform admin center.</p>
+
+
+
+
+<h2 class="wp-block-heading">Conclusion</h2>
+
+
+
+
+<p class="wp-block-paragraph">As we move from chatbots to agents, the productivity boost from AI increases, but so do the risks. The risk of an agent making a mistake (a bad decision) is often properly understood and mitigated. The risk of data leaks is often overlooked, and while malicious input can cause an agent to leak data, a bad harness can leak data without any malicious input. Think twice before letting your agent send data to external systems – and that includes web search!</p>
+
+
+
+
+<p class="wp-block-paragraph">Photo by <a href="https://www.pexels.com/photo/water-drops-from-faucet-67184/" rel="nofollow noopener" target="_blank">PS Photography</a>.</p></article>
+]]></content:encoded>
+    </item>
+  </channel>
+</rss>
